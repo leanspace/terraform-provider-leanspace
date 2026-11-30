@@ -3,6 +3,64 @@ variable "node_id" {
   description = "The ID of the node to which the command definitions will be added."
 }
 
+resource "leanspace_command_definitions" "encoded" {
+  name       = "Terraform Encoded Command"
+  node_id    = var.node_id
+  identifier = "TERRA_ENCODED_CMD"
+
+  encoding {
+    endianness = "BE"
+  }
+
+  argument_tree {
+    name               = "Payload size"
+    identifier         = "size"
+    argument_tree_type = "LEAF"
+    attributes {
+      type     = "NUMERIC"
+      required = true
+    }
+    encoding {
+      data_type = "UINT"
+      length {
+        unit  = "BITS"
+        type  = "PLAIN"
+        value = 8
+      }
+    }
+  }
+
+  argument_tree {
+    name               = "Payload group"
+    argument_tree_type = "NODE"
+    applicable_when {
+      argument_identifier = "size"
+      values              = ["1", "2"]
+    }
+    leafs {
+      name               = "Payload"
+      identifier         = "payload"
+      argument_tree_type = "LEAF"
+      attributes {
+        type     = "BINARY"
+        required = true
+      }
+      encoding {
+        data_type = "BINARY"
+        length {
+          unit                = "BYTES"
+          type                = "REFERENCE"
+          argument_identifier = "size"
+        }
+      }
+    }
+    leafs {
+      name               = "Embedded payload"
+      argument_tree_type = "EMBEDDED"
+    }
+  }
+}
+
 resource "leanspace_command_definitions" "test" {
   name        = "Terraform Command"
   description = "A complex command definition, entirely created under terraform."

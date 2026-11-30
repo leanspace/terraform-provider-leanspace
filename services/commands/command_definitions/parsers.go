@@ -17,6 +17,12 @@ func (commandDefinition *CommandDefinition) ToMap() map[string]any {
 	commandDefinitionMap["created_by"] = commandDefinition.CreatedBy
 	commandDefinitionMap["last_modified_at"] = commandDefinition.LastModifiedAt
 	commandDefinitionMap["last_modified_by"] = commandDefinition.LastModifiedBy
+	if commandDefinition.Encoding != nil {
+		commandDefinitionMap["encoding"] = []any{map[string]any{"endianness": commandDefinition.Encoding.Endianness}}
+	}
+	if commandDefinition.ArgumentTree != nil {
+		commandDefinitionMap["argument_tree"] = helper.ParseToMaps(commandDefinition.ArgumentTree)
+	}
 	if commandDefinition.Metadata != nil {
 		commandDefinitionMap["metadata"] = helper.ParseToMaps(commandDefinition.Metadata)
 	}
@@ -56,6 +62,19 @@ func (commandDefinition *CommandDefinition) FromMap(cmdDefinitionMap map[string]
 	commandDefinition.CreatedBy = cmdDefinitionMap["created_by"].(string)
 	commandDefinition.LastModifiedAt = cmdDefinitionMap["last_modified_at"].(string)
 	commandDefinition.LastModifiedBy = cmdDefinitionMap["last_modified_by"].(string)
+	if encoding := block(cmdDefinitionMap, "encoding"); encoding != nil {
+		commandDefinition.Encoding = &CommandEncoding{Endianness: encoding["endianness"].(string)}
+	}
+	if tree, ok := cmdDefinitionMap["argument_tree"].(*schema.Set); ok {
+		entries, err := helper.ParseFromMaps[ArgumentTree](tree.List())
+		if err != nil {
+			return err
+		}
+		commandDefinition.ArgumentTree = entries
+		if err := resolveConditionValues(entries); err != nil {
+			return err
+		}
+	}
 	if cmdDefinitionMap["metadata"] != nil {
 		if metadata, err := helper.ParseFromMaps[Metadata[any]](
 			cmdDefinitionMap["metadata"].(*schema.Set).List(),

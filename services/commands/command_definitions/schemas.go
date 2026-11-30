@@ -1,6 +1,7 @@
 package command_definitions
 
 import (
+	"github.com/leanspace/terraform-provider-leanspace/helper"
 	"github.com/leanspace/terraform-provider-leanspace/helper/general_objects"
 
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
@@ -30,6 +31,10 @@ var commandDefinitionSchema = map[string]*schema.Schema{
 		Type:     schema.TypeString,
 		Optional: true,
 	},
+	"encoding": singleBlock(false, map[string]*schema.Schema{
+		"endianness": requiredEnum("BE", "LE"),
+	}),
+	"argument_tree": argumentTreeSchema(4),
 	"metadata": {
 		Type:     schema.TypeSet,
 		Optional: true,
@@ -64,6 +69,42 @@ var commandDefinitionSchema = map[string]*schema.Schema{
 		Computed:    true,
 		Description: "Who modified it the last",
 	},
+}
+
+func requiredEnum(values ...string) *schema.Schema {
+	return &schema.Schema{Type: schema.TypeString, Required: true, ValidateFunc: validation.StringInSlice(values, false), Description: helper.AllowedValuesToDescription(values)}
+}
+
+func singleBlock(required bool, fields map[string]*schema.Schema) *schema.Schema {
+	return &schema.Schema{Type: schema.TypeList, Required: required, Optional: !required, MaxItems: 1, Elem: &schema.Resource{Schema: fields}}
+}
+
+func argumentTreeSchema(remainingLevels int) *schema.Schema {
+	fields := map[string]*schema.Schema{
+		"id":                 {Type: schema.TypeString, Computed: true},
+		"name":               {Type: schema.TypeString, Required: true},
+		"identifier":         {Type: schema.TypeString, Optional: true},
+		"argument_tree_type": requiredEnum("LEAF", "EMBEDDED"),
+		"attributes":         singleBlock(false, general_objects.DefinitionAttributeSchema([]string{"STRUCTURE", "GEOPOINT", "TLE"}, nil, false)),
+		"applicable_when": singleBlock(false, map[string]*schema.Schema{
+			"argument_identifier": {Type: schema.TypeString, Required: true},
+			"values":              {Type: schema.TypeList, Required: true, MinItems: 1, Elem: &schema.Schema{Type: schema.TypeString}, Description: "Values are interpreted using the referenced leaf's attribute type."},
+		}),
+		"encoding": singleBlock(false, map[string]*schema.Schema{
+			"data_type": requiredEnum("INT", "UINT", "DECIMAL", "TEXT", "BOOLEAN", "BINARY"),
+			"length": singleBlock(true, map[string]*schema.Schema{
+				"type":                requiredEnum("PLAIN", "REFERENCE"),
+				"unit":                requiredEnum("BITS", "BYTES"),
+				"value":               {Type: schema.TypeInt, Optional: true, ValidateFunc: validation.IntBetween(1, 2147483647), Description: "Positive length for PLAIN encoding."},
+				"argument_identifier": {Type: schema.TypeString, Optional: true, Description: "Identifier of the numeric leaf supplying a REFERENCE length."},
+			}),
+		}),
+	}
+	if remainingLevels > 1 {
+		fields["argument_tree_type"] = requiredEnum("NODE", "LEAF", "EMBEDDED")
+		fields["leafs"] = argumentTreeSchema(remainingLevels - 1)
+	}
+	return &schema.Schema{Type: schema.TypeSet, Optional: true, Elem: &schema.Resource{Schema: fields}, Description: "Command argument tree entries. NODE entries contain children and LEAF entries contain attributes."}
 }
 
 var metadataSchema = map[string]*schema.Schema{
