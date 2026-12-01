@@ -72,6 +72,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      pull-requests: write
     steps:
       - name: Terraform Release Approval
         uses: trstringer/manual-approval@v1
@@ -108,16 +109,32 @@ jobs:
         run: |
           cd terraform-provider-leanspace
           go generate
-      - name: Commit tag and push
+      # The release tag must point at a main commit that contains the generated docs,
+      # so the docs PR has to be merged before tagging.
+      - name: Commit generated docs through a pull request
+        id: docs
+        uses: leanspace/workflows/.github/actions/commit-via-pr@v2
+        with:
+          repository: ${{ github.repository }}
+          token: ${{ github.token }}
+          branch: bot/release-docs
+          commit-message: "Update docs for ${{ github.event.inputs.release-version }}"
+          fail-if-not-merged: "true"
+          update-command: |
+            rm -rf docs
+            cp -r "$GITHUB_WORKSPACE/terraform-provider-leanspace/docs" docs
+      - name: Tag release commit and push the tag
+        env:
+          RELEASE_VERSION: ${{ github.event.inputs.release-version }}
+          RELEASE_SHA: ${{ steps.docs.outputs.commit-sha }}
         run: |
           cd terraform-provider-leanspace
           git config --global user.name 'leanspace-bot'
           git config --global user.email 'leanspace-bot@users.noreply.github.com'
-          git status
-          git add -A
-          git commit --allow-empty -m "Update docs"
-          git tag ${{ github.event.inputs.release-version }} HEAD
-          git push --follow-tags
+          git fetch -q origin main
+          git checkout -q --force "$RELEASE_SHA"
+          git tag "$RELEASE_VERSION" "$RELEASE_SHA"
+          git push origin "refs/tags/$RELEASE_VERSION"
       - name: Run GoReleaser
         uses: goreleaser/goreleaser-action@v5
         id: release
