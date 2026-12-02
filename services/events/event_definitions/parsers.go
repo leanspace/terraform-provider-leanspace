@@ -28,6 +28,9 @@ func (eventDefinition *EventsDefinition) ToMap() map[string]any {
 	eventDefinitionMap["last_modified_by"] = eventDefinition.LastModifiedBy
 	eventDefinitionMap["tags"] = helper.ParseToMaps(eventDefinition.Tags)
 
+	if eventDefinition.SecurityTags != nil {
+		eventDefinitionMap["security_tags"] = eventDefinition.SecurityTags
+	}
 	return eventDefinitionMap
 }
 
@@ -58,6 +61,12 @@ func (comparisonValue *ComparisonValue[T]) ToMap() map[string]any {
 }
 
 func (eventDefinition *EventsDefinition) FromMap(eventDefinitionMap map[string]any) error {
+	if tagSet, ok := eventDefinitionMap["security_tags"].(*schema.Set); ok {
+		eventDefinition.SecurityTags = make([]string, tagSet.Len())
+		for index, tag := range tagSet.List() {
+			eventDefinition.SecurityTags[index] = tag.(string)
+		}
+	}
 	eventDefinition.ID = eventDefinitionMap["id"].(string)
 	eventDefinition.Name = eventDefinitionMap["name"].(string)
 	eventDefinition.Source = eventDefinitionMap["source"].(string)
