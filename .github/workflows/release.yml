@@ -109,8 +109,8 @@ jobs:
         run: |
           cd terraform-provider-leanspace
           go generate
-      # The release tag must point at a main commit that contains the generated docs,
-      # so the docs PR has to be merged before tagging.
+      # The release is tagged on the docs PR head commit (latest main + generated docs), so the
+      # release does not wait for the PR. Merging the PR brings the same docs to main.
       - name: Commit generated docs through a pull request
         id: docs
         uses: leanspace/workflows/.github/actions/commit-via-pr@v2
@@ -119,19 +119,18 @@ jobs:
           token: ${{ github.token }}
           branch: bot/release-docs
           commit-message: "Update docs for ${{ github.event.inputs.release-version }}"
-          fail-if-not-merged: "true"
           update-command: |
             rm -rf docs
             cp -r "$GITHUB_WORKSPACE/terraform-provider-leanspace/docs" docs
       - name: Tag release commit and push the tag
         env:
           RELEASE_VERSION: ${{ github.event.inputs.release-version }}
-          RELEASE_SHA: ${{ steps.docs.outputs.commit-sha }}
+          RELEASE_SHA: ${{ steps.docs.outputs.head-sha }}
         run: |
           cd terraform-provider-leanspace
           git config --global user.name 'leanspace-bot'
           git config --global user.email 'leanspace-bot@users.noreply.github.com'
-          git fetch -q origin main
+          git fetch -q origin "$RELEASE_SHA"
           git checkout -q --force "$RELEASE_SHA"
           git tag "$RELEASE_VERSION" "$RELEASE_SHA"
           git push origin "refs/tags/$RELEASE_VERSION"
