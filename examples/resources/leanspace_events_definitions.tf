@@ -1,9 +1,10 @@
 
 resource "leanspace_events_definitions" "event" {
-  name        = "Terraform Event Definition"
-  source      = "STREAM_DECODED"
-  state       = "ACTIVE"
-  description = "A complex event definition, entirely created under terraform."
+  security_tags = ["terraform_mission"]
+  name          = "Terraform Event Definition"
+  source        = "STREAM_DECODED"
+  state         = "ACTIVE"
+  description   = "A complex event definition, entirely created under terraform."
   # criticality = "HIGH"  # Optional: Define the criticality level
   rules {
     operator = "EQUAL_TO"

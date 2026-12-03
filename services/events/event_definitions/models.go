@@ -3,6 +3,7 @@ package event_definitions
 import "github.com/leanspace/terraform-provider-leanspace/helper/general_objects"
 
 type EventsDefinition struct {
+	SecurityTags   []string                   `json:"-"`
 	ID             string                     `json:"id"`
 	Name           string                     `json:"name"`
 	Source         string                     `json:"source"`
@@ -28,4 +29,12 @@ type Rules[T any] struct {
 type ComparisonValue[T any] struct {
 	Value T      `json:"value,omitempty"`
 	Type  string `json:"type"`
+}
+
+func (eventDefinition *EventsDefinition) GetSecurityTags() []string {
+	return eventDefinition.SecurityTags
+}
+
+func (eventDefinition *EventsDefinition) SetSecurityTags(tags []string) {
+	eventDefinition.SecurityTags = tags
 }

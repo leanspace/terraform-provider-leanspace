@@ -3,6 +3,7 @@ package event_definitions
 import (
 	"github.com/leanspace/terraform-provider-leanspace/helper"
 	"github.com/leanspace/terraform-provider-leanspace/helper/general_objects"
+	"github.com/leanspace/terraform-provider-leanspace/provider"
 
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/validation"
@@ -15,7 +16,7 @@ var validMetadataTypes = []string{
 	"NUMERIC", "BOOLEAN", "TEXT",
 }
 
-var eventsDefinitions = map[string]*schema.Schema{
+var eventsDefinitions = provider.WithSecurityTagsSchema(map[string]*schema.Schema{
 	"id": {
 		Type:     schema.TypeString,
 		Computed: true,
@@ -74,7 +75,7 @@ var eventsDefinitions = map[string]*schema.Schema{
 		Description: "Who modified it the last",
 	},
 	"tags": general_objects.KeyValuesSchema,
-}
+})
 
 var ruleSchema = map[string]*schema.Schema{
 	"path": {
