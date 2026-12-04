@@ -119,9 +119,7 @@ jobs:
           token: ${{ github.token }}
           branch: bot/release-docs
           commit-message: "Update docs for ${{ github.event.inputs.release-version }}"
-          update-command: |
-            rm -rf docs
-            cp -r "$GITHUB_WORKSPACE/terraform-provider-leanspace/docs" docs
+          files: terraform-provider-leanspace/docs:docs
       - name: Tag release commit and push the tag
         env:
           RELEASE_VERSION: ${{ github.event.inputs.release-version }}
