@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       release-version:
-        description: 'Specify the release version to deploy : v{marjor}.{minor}.{patch}'
+        description: 'Specify the release version to deploy : v{major}.{minor}.{patch}'
         required: true
         type: string
       release-type:
@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Tag Validation
         env:
           GH_TOKEN: ${{ secrets.TERRAFORM_RELEASE_VAR_UPDATE_TOKEN }}
@@ -82,11 +82,19 @@ jobs:
           approvers: elodietinland,jerome-leanspace,coutinol,kbudkaLeanspace,FlorianLacour,leanspace-thomas
           minimum-approvals: 1
       - name: Checkout local repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: main
           token: ${{ secrets.GITHUB_TOKEN }}
           path: terraform-provider-leanspace
+      - name: Checkout shared actions
+        uses: actions/checkout@v4
+        with:
+          repository: leanspace/workflows
+          ref: v2
+          token: ${{ secrets.LEANSPACE_WORKFLOWS_READ_TOKEN }}
+          path: leanspace-workflows
+          persist-credentials: false
       - name: Unshallow
         run: |
           cd terraform-provider-leanspace
@@ -113,7 +121,7 @@ jobs:
       # release does not wait for the PR. Merging the PR brings the same docs to main.
       - name: Commit generated docs through a pull request
         id: docs
-        uses: leanspace/workflows/.github/actions/commit-via-pr@v2
+        uses: ./leanspace-workflows/.github/actions/commit-via-pr
         with:
           repository: ${{ github.repository }}
           # Dedicated token, so GITHUB_TOKEN does not need permission to create (or approve) PRs.
