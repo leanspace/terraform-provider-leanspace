@@ -72,7 +72,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      pull-requests: write
     steps:
       - name: Terraform Release Approval
         uses: trstringer/manual-approval@v1
@@ -116,7 +115,8 @@ jobs:
         uses: leanspace/workflows/.github/actions/commit-via-pr@v2
         with:
           repository: ${{ github.repository }}
-          token: ${{ github.token }}
+          # Dedicated token, so GITHUB_TOKEN does not need permission to create (or approve) PRs.
+          token: ${{ secrets.LEANSPACE_TF_PROVIDER_PR_TOKEN }}
           branch: bot/release-docs
           commit-message: "Update docs for ${{ github.event.inputs.release-version }}"
           files: terraform-provider-leanspace/docs:docs
