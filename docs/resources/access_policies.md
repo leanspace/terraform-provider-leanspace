@@ -13,11 +13,13 @@ description: |-
 
 ```terraform
 resource "leanspace_access_policies" "access_policy" {
-  name        = "Terraform Access Policy"
-  description = "An access policy made through Terraform, for easy team management."
+  security_tags = ["terraform_mission"]
+  name          = "Terraform Access Policy"
+  description   = "An access policy made through Terraform, for easy team management."
   statements {
-    name    = "Dashboard Full Access"
-    actions = ["dashboards:*"]
+    name          = "Dashboard Full Access"
+    actions       = ["dashboards:*"]
+    security_tags = ["terraform_mission"]
   }
   statements {
     name = "MonitorsReadAccess"
@@ -42,6 +44,7 @@ resource "leanspace_access_policies" "access_policy" {
 ### Optional
 
 - `description` (String)
+- `security_tags` (Set of String) Complete security-tag collection. Omit on creation to leave tags unchanged; an explicit empty set clears tags. Removing this attribute after managing tags also clears the collection. Refresh and import retrieve actual tags.
 - `statements` (Block Set) (see [below for nested schema](#nestedblock--statements))
 - `tags` (Block Set) (see [below for nested schema](#nestedblock--tags))
 
@@ -61,6 +64,10 @@ Required:
 
 - `actions` (Set of String)
 - `name` (String)
+
+Optional:
+
+- `security_tags` (Set of String)
 
 
 <a id="nestedblock--tags"></a>

@@ -13,9 +13,10 @@ description: |-
 
 ```terraform
 resource "leanspace_nodes" "test_nodes_root" {
-  name        = "TerraMission - 0.1"
-  description = "This is the root node for an entire mission made in terraform!"
-  type        = "GROUP"
+  security_tags = ["terraform_mission"]
+  name          = "TerraMission - 0.1"
+  description   = "This is the root node for an entire mission made in terraform!"
+  type          = "GROUP"
   tags {
     key   = "key1"
     value = "Value1"
@@ -78,6 +79,7 @@ resource "leanspace_nodes" "test_nodes_groundstation" {
 - `longitude` (Number) Only for ground stations
 - `norad_id` (String) It must be 5 digits.
 - `parent_node_id` (String)
+- `security_tags` (Set of String) Complete security-tag collection. Omit on creation to leave tags unchanged; an explicit empty set clears tags. Removing this attribute after managing tags also clears the collection. Refresh and import retrieve actual tags.
 - `tags` (Block Set) (see [below for nested schema](#nestedblock--tags))
 - `tle` (List of String) TLE composed of its 2 lines.
 
