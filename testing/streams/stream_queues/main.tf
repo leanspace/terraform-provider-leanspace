@@ -28,9 +28,10 @@ data "leanspace_stream_queues" "all" {
 }
 
 resource "leanspace_stream_queues" "test" {
-  name        = "Terraform stream with a stream queue"
-  description = "A complex stream, entirely crdeeadeted under terraform."
-  asset_id    = var.asset_id
+  name          = "Terraform stream with a stream queue"
+  description   = "A complex stream, entirely created under terraform."
+  asset_id      = var.asset_id
+  security_tags = ["terraform_mission"]
   configuration {
     endianness = "BE"
     structure {
