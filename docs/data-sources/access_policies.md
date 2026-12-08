@@ -84,6 +84,7 @@ Read-Only:
 
 - `actions` (Set of String)
 - `name` (String)
+- `security_tags` (Set of String)
 
 
 <a id="nestedobjatt--content--tags"></a>

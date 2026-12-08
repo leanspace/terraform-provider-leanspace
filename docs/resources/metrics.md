@@ -23,9 +23,10 @@ variable "unit_id" {
 }
 
 resource "leanspace_metrics" "test_numeric" {
-  name        = "Terra Number Metric"
-  description = "A numeric metric, entirely created under terraform."
-  node_id     = var.node_id
+  name          = "Terra Number Metric"
+  description   = "A numeric metric, entirely created under terraform."
+  node_id       = var.node_id
+  security_tags = ["terraform_mission"]
 
   attributes {
     type    = "NUMERIC"
@@ -34,18 +35,20 @@ resource "leanspace_metrics" "test_numeric" {
 }
 
 resource "leanspace_metrics" "test_text" {
-  name        = "Terra Text Metric"
-  description = "A text metric, entirely created under terraform."
-  node_id     = var.node_id
+  name          = "Terra Text Metric"
+  description   = "A text metric, entirely created under terraform."
+  node_id       = var.node_id
+  security_tags = ["terraform_mission", "terraform_mission_2"]
   attributes {
     type = "TEXT"
   }
 }
 
 resource "leanspace_metrics" "test_bool" {
-  name        = "Terra Boolean Metric"
-  description = "A boolean metric, entirely created under terraform."
-  node_id     = var.node_id
+  name          = "Terra Boolean Metric"
+  description   = "A boolean metric, entirely created under terraform."
+  node_id       = var.node_id
+  security_tags = []
   attributes {
     type = "BOOLEAN"
   }
@@ -225,6 +228,7 @@ resource "leanspace_metrics" "test_text_mapping_calibration" {
 
 - `calibration` (Block List, Max: 1) Calibration applied to the metric values. Removing this block removes the calibration of the metric. (see [below for nested schema](#nestedblock--calibration))
 - `description` (String)
+- `security_tags` (Set of String) Complete security-tag collection. Omit on creation to leave tags unchanged; an explicit empty set clears tags. Removing this attribute after managing tags also clears the collection. Refresh and import retrieve actual tags.
 - `tags` (Block Set) (see [below for nested schema](#nestedblock--tags))
 
 ### Read-Only

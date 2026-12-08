@@ -23,9 +23,10 @@ variable "access_policies" {
 }
 
 resource "leanspace_teams" "team" {
-  name       = "Terraform Team"
-  policy_ids = var.access_policies
-  members    = var.members
+  security_tags = ["terraform_mission"]
+  name          = "Terraform Team"
+  policy_ids    = var.access_policies
+  members       = var.members
 }
 ```
 
@@ -40,6 +41,7 @@ resource "leanspace_teams" "team" {
 
 ### Optional
 
+- `security_tags` (Set of String) Complete security-tag collection. Omit on creation to leave tags unchanged; an explicit empty set clears tags. Removing this attribute after managing tags also clears the collection. Refresh and import retrieve actual tags.
 - `tags` (Block Set) (see [below for nested schema](#nestedblock--tags))
 
 ### Read-Only

@@ -13,9 +13,10 @@ description: |-
 
 ```terraform
 resource "leanspace_members" "test" {
-  name       = "John Doe"
-  email      = "john@terraform.leanspace.io"
-  policy_ids = var.access_policies
+  security_tags = ["terraform_mission"]
+  name          = "John Doe"
+  email         = "john@terraform.leanspace.io"
+  policy_ids    = var.access_policies
 }
 ```
 
@@ -27,6 +28,10 @@ resource "leanspace_members" "test" {
 - `email` (String)
 - `name` (String)
 - `policy_ids` (Set of String)
+
+### Optional
+
+- `security_tags` (Set of String) Complete security-tag collection. Omit on creation to leave tags unchanged; an explicit empty set clears tags. Removing this attribute after managing tags also clears the collection. Refresh and import retrieve actual tags.
 
 ### Read-Only
 

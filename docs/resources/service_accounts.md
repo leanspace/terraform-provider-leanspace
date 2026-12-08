@@ -13,8 +13,9 @@ description: |-
 
 ```terraform
 resource "leanspace_service_accounts" "service_account" {
-  name       = "My Service Account"
-  policy_ids = var.access_policies
+  security_tags = ["terraform_mission"]
+  name          = "My Service Account"
+  policy_ids    = var.access_policies
 }
 ```
 
@@ -28,6 +29,7 @@ resource "leanspace_service_accounts" "service_account" {
 
 ### Optional
 
+- `security_tags` (Set of String) Complete security-tag collection. Omit on creation to leave tags unchanged; an explicit empty set clears tags. Removing this attribute after managing tags also clears the collection. Refresh and import retrieve actual tags.
 - `tags` (Block Set) (see [below for nested schema](#nestedblock--tags))
 
 ### Read-Only
