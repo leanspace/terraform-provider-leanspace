@@ -11,6 +11,7 @@ variable "numeric_metric_id" {
 resource "leanspace_stream_queues" "stream" {
   name     = "Terraform Stream"
   asset_id = var.asset_id
+  security_tags = ["terraform_mission"]
 
   configuration {
     endianness = "BE"

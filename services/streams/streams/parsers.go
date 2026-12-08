@@ -24,6 +24,9 @@ func (stream *Stream) ToMap() map[string]any {
 	streamMap["created_by"] = stream.CreatedBy
 	streamMap["last_modified_at"] = stream.LastModifiedAt
 	streamMap["last_modified_by"] = stream.LastModifiedBy
+	if stream.SecurityTags != nil {
+		streamMap["security_tags"] = stream.SecurityTags
+	}
 	return streamMap
 }
 
@@ -178,6 +181,12 @@ func (stream *Stream) FromMap(streamMap map[string]any) error {
 	stream.CreatedBy = streamMap["created_by"].(string)
 	stream.LastModifiedAt = streamMap["last_modified_at"].(string)
 	stream.LastModifiedBy = streamMap["last_modified_by"].(string)
+	if securityTagSet, ok := streamMap["security_tags"].(*schema.Set); ok {
+		stream.SecurityTags = make([]string, securityTagSet.Len())
+		for index, securityTag := range securityTagSet.List() {
+			stream.SecurityTags[index] = securityTag.(string)
+		}
+	}
 
 	return nil
 }

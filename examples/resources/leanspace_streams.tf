@@ -15,6 +15,7 @@ resource "leanspace_streams" "stream" {
     key   = "CreatedBy"
     value = "Terraform"
   }
+  security_tags = ["terraform_mission"]
 
   configuration {
     endianness = "BE"
