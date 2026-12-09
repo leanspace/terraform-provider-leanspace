@@ -3,6 +3,7 @@ package command_definitions
 import "github.com/leanspace/terraform-provider-leanspace/helper/general_objects"
 
 type CommandDefinition struct {
+	SecurityTags   []string         `json:"-"`
 	ID             string           `json:"id"`
 	NodeId         string           `json:"nodeId"`
 	Name           string           `json:"name"`
@@ -19,6 +20,14 @@ type CommandDefinition struct {
 }
 
 func (cmdDefinition *CommandDefinition) GetID() string { return cmdDefinition.ID }
+
+func (commandDefinition *CommandDefinition) GetSecurityTags() []string {
+	return commandDefinition.SecurityTags
+}
+
+func (commandDefinition *CommandDefinition) SetSecurityTags(tags []string) {
+	commandDefinition.SecurityTags = tags
+}
 
 type CommandEncoding struct {
 	Endianness string `json:"endianness"`

@@ -24,10 +24,20 @@ func (queue *ReleaseQueue) ToMap() map[string]any {
 	queueMap["last_modified_by"] = queue.LastModifiedBy
 	queueMap["tags"] = helper.ParseToMaps(queue.Tags)
 
+	if queue.SecurityTags != nil {
+		queueMap["security_tags"] = queue.SecurityTags
+	}
+
 	return queueMap
 }
 
 func (queue *ReleaseQueue) FromMap(queueMap map[string]any) error {
+	if tagSet, ok := queueMap["security_tags"].(*schema.Set); ok {
+		queue.SecurityTags = make([]string, tagSet.Len())
+		for index, tag := range tagSet.List() {
+			queue.SecurityTags[index] = tag.(string)
+		}
+	}
 	queue.ID = queueMap["id"].(string)
 	queue.AssetId = queueMap["asset_id"].(string)
 	queue.Name = queueMap["name"].(string)

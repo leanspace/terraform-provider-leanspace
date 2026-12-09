@@ -63,10 +63,11 @@ resource "leanspace_command_definitions" "encoded" {
 }
 
 resource "leanspace_command_definitions" "test" {
-  name        = "Terraform Command"
-  description = "A complex command definition, entirely created under terraform."
-  node_id     = var.node_id
-  identifier  = "TERRA_CMD"
+  security_tags = ["terraform_mission"]
+  name          = "Terraform Command"
+  description   = "A complex command definition, entirely created under terraform."
+  node_id       = var.node_id
+  identifier    = "TERRA_CMD"
 
   metadata {
     name        = "TestMetadataNumeric"

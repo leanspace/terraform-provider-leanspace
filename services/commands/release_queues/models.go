@@ -5,6 +5,7 @@ import (
 )
 
 type ReleaseQueue struct {
+	SecurityTags                              []string                   `json:"-"`
 	ID                                        string                     `json:"id"`
 	AssetId                                   string                     `json:"assetId"`
 	Name                                      string                     `json:"name"`
@@ -22,3 +23,7 @@ type ReleaseQueue struct {
 }
 
 func (queue *ReleaseQueue) GetID() string { return queue.ID }
+
+func (queue *ReleaseQueue) GetSecurityTags() []string { return queue.SecurityTags }
+
+func (queue *ReleaseQueue) SetSecurityTags(tags []string) { queue.SecurityTags = tags }

@@ -4,6 +4,7 @@ variable "asset_id" {
 }
 
 resource "leanspace_release_queues" "test" {
+  security_tags                   = ["terraform_mission"]
   name                            = "Terraform Release Queue"
   asset_id                        = var.asset_id
   command_transformation_strategy = "TEST"

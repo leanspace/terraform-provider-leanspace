@@ -5,11 +5,12 @@ import (
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/validation"
 
 	"github.com/leanspace/terraform-provider-leanspace/helper/general_objects"
+	"github.com/leanspace/terraform-provider-leanspace/provider"
 )
 
 var validCommandTransformationStrategies = []string{"TEST", "NO_TRANSFORMATION", "USE_PLUGIN"}
 
-var releaseQueueSchema = map[string]*schema.Schema{
+var releaseQueueSchema = provider.WithSecurityTagsSchema(map[string]*schema.Schema{
 	"id": {
 		Type:     schema.TypeString,
 		Computed: true,
@@ -71,7 +72,7 @@ var releaseQueueSchema = map[string]*schema.Schema{
 		Description: "Who modified it the last",
 	},
 	"tags": general_objects.KeyValuesSchema,
-}
+})
 
 var dataSourceFilterSchema = map[string]*schema.Schema{
 	"asset_ids": {

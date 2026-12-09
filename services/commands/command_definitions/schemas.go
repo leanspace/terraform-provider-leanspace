@@ -3,12 +3,13 @@ package command_definitions
 import (
 	"github.com/leanspace/terraform-provider-leanspace/helper"
 	"github.com/leanspace/terraform-provider-leanspace/helper/general_objects"
+	"github.com/leanspace/terraform-provider-leanspace/provider"
 
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/validation"
 )
 
-var commandDefinitionSchema = map[string]*schema.Schema{
+var commandDefinitionSchema = provider.WithSecurityTagsSchema(map[string]*schema.Schema{
 	"id": {
 		Type:     schema.TypeString,
 		Computed: true,
@@ -69,7 +70,7 @@ var commandDefinitionSchema = map[string]*schema.Schema{
 		Computed:    true,
 		Description: "Who modified it the last",
 	},
-}
+})
 
 func requiredEnum(values ...string) *schema.Schema {
 	return &schema.Schema{Type: schema.TypeString, Required: true, ValidateFunc: validation.StringInSlice(values, false), Description: helper.AllowedValuesToDescription(values)}

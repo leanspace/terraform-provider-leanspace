@@ -30,6 +30,10 @@ func (commandDefinition *CommandDefinition) ToMap() map[string]any {
 		commandDefinitionMap["arguments"] = helper.ParseToMaps(commandDefinition.Arguments)
 	}
 
+	if commandDefinition.SecurityTags != nil {
+		commandDefinitionMap["security_tags"] = commandDefinition.SecurityTags
+	}
+
 	return commandDefinitionMap
 }
 
@@ -53,6 +57,12 @@ func (argument Argument[T]) ToMap() map[string]any {
 }
 
 func (commandDefinition *CommandDefinition) FromMap(cmdDefinitionMap map[string]any) error {
+	if tagSet, ok := cmdDefinitionMap["security_tags"].(*schema.Set); ok {
+		commandDefinition.SecurityTags = make([]string, tagSet.Len())
+		for index, tag := range tagSet.List() {
+			commandDefinition.SecurityTags[index] = tag.(string)
+		}
+	}
 	commandDefinition.ID = cmdDefinitionMap["id"].(string)
 	commandDefinition.NodeId = cmdDefinitionMap["node_id"].(string)
 	commandDefinition.Name = cmdDefinitionMap["name"].(string)

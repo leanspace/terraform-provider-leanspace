@@ -46,6 +46,8 @@ Updates send the whole model (PUT), so any API field missing from the model is r
   Plain `TypeFloat` + `omitempty` treats 0 as unset.
 - **Lists of primitives**: `make([]T, len(list))` then assign by index (see `services/dashboard/dashboards/parsers.go`).
 - **Lists of blocks / tags**: `helper.ParseToMaps` / `helper.ParseFromMaps`.
+- **Security tags**: use `provider.WithSecurityTagsSchema` and implement `provider.SecurityTagsModel`.
+  Keep security tags out of the CRUD JSON so the shared provider code uses the dedicated endpoints.
 - **Enums**: `validation.StringInSlice(values, false)` with `helper.AllowedValuesToDescription(values)` as description.
 - **Type-dependent fields**: express rules with `helper.Validators` in `validation.go` (see `services/asset/properties`).
 - Write a `Description` for every non-obvious field: docs are generated from them.
