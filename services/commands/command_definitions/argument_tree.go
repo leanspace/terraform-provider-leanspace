@@ -3,6 +3,7 @@ package command_definitions
 import (
 	"fmt"
 	"math"
+	"slices"
 	"strconv"
 
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
@@ -64,7 +65,7 @@ func (a *ArgumentTree) FromMap(m map[string]any) error {
 	if c := block(m, "applicable_when"); c != nil {
 		condition := &ApplicableWhen{ArgumentIdentifier: c["argument_identifier"].(string)}
 		for _, v := range c["values"].([]any) {
-			condition.Values = append(condition.Values, general_objects.ValueAttribute[any]{Value: v.(string)})
+			condition.Values = append(condition.Values, v.(string))
 		}
 		a.ApplicableWhen = condition
 	}
@@ -92,7 +93,7 @@ func (a *ArgumentTree) ToMap() map[string]any {
 	if c := a.ApplicableWhen; c != nil {
 		values := make([]string, len(c.Values))
 		for i, v := range c.Values {
-			values[i] = fmt.Sprint(v.Value)
+			values[i] = fmt.Sprint(v)
 		}
 		m["applicable_when"] = []any{map[string]any{"argument_identifier": c.ArgumentIdentifier, "values": values}}
 	}
@@ -117,18 +118,20 @@ func (cmd *CommandDefinition) PreMarshallProcess() error {
 	}
 	collect(cmd.ArgumentTree)
 	for _, c := range conditions {
-		kind := types[c.ArgumentIdentifier]
-		for i := range c.Values {
-			v := &c.Values[i]
-			raw := v.Value.(string)
-
-			value, err := scalarValue(kind, raw)
-			v.Value = value
-			if err != nil {
-				return fmt.Errorf("applicable_when for %q: %w", c.ArgumentIdentifier, err)
-			}
-			v.Type = kind
+		if err := c.encodeValues(types[c.ArgumentIdentifier]); err != nil {
+			return err
 		}
+	}
+	return nil
+}
+
+func (c *ApplicableWhen) encodeValues(kind string) error {
+	for i, v := range c.Values {
+		value, err := scalarValue(kind, fmt.Sprint(v))
+		if err != nil {
+			return fmt.Errorf("applicable_when for %q: %w", c.ArgumentIdentifier, err)
+		}
+		c.Values[i] = value
 	}
 	return nil
 }
@@ -159,29 +162,38 @@ func (cmd *CommandDefinition) PostReadProcess(_ *provider.Client, fetched any) e
 
 func preserveConditionSpellings(configured, fetched []ArgumentTree) {
 	for _, remote := range fetched {
-		for _, local := range configured {
+		index := slices.IndexFunc(configured, func(local ArgumentTree) bool {
 			if local.ID != "" {
-				if local.ID != remote.ID {
-					continue
-				}
-			} else if local.Name != remote.Name || local.Identifier != remote.Identifier || local.ArgumentTreeType != remote.ArgumentTreeType {
-				continue
+				return local.ID == remote.ID
 			}
-			preserveConditionSpellings(local.Leafs, remote.Leafs)
-			desired, actual := local.ApplicableWhen, remote.ApplicableWhen
-			if desired != nil && actual != nil && desired.ArgumentIdentifier == actual.ArgumentIdentifier {
-				for i, v := range actual.Values {
-					if i >= len(desired.Values) {
-						break
-					}
-					raw := desired.Values[i].Value.(string)
-					value, err := scalarValue(v.Type, raw)
-					if err == nil && fmt.Sprint(value) == fmt.Sprint(v.Value) {
-						actual.Values[i].Value = raw
-					}
-				}
-			}
-			break
+			return local.Name == remote.Name && local.Identifier == remote.Identifier && local.ArgumentTreeType == remote.ArgumentTreeType
+		})
+		if index < 0 {
+			continue
+		}
+		local := configured[index]
+		remote.ApplicableWhen.preserveSpellings(local.ApplicableWhen)
+		preserveConditionSpellings(local.Leafs, remote.Leafs)
+	}
+}
+
+func (actual *ApplicableWhen) preserveSpellings(configured *ApplicableWhen) {
+	if actual == nil || configured == nil || actual.ArgumentIdentifier != configured.ArgumentIdentifier {
+		return
+	}
+	for i := range min(len(actual.Values), len(configured.Values)) {
+		raw := configured.Values[i].(string)
+		received := actual.Values[i]
+		kind := "TEXT"
+		switch received.(type) {
+		case float64:
+			kind = "NUMERIC"
+		case bool:
+			kind = "BOOLEAN"
+		}
+		value, err := scalarValue(kind, raw)
+		if err == nil && fmt.Sprint(value) == fmt.Sprint(received) {
+			actual.Values[i] = raw
 		}
 	}
 }

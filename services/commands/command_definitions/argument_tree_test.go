@@ -52,6 +52,9 @@ func TestArgumentTreeRoundTrip(t *testing.T) {
 	if err := request.PreMarshallProcess(); err != nil {
 		t.Fatal(err)
 	}
+	if err := request.PreMarshallProcess(); err != nil {
+		t.Fatal(err)
+	}
 	if len(request.ArgumentTree) != 4 {
 		t.Fatalf("unexpected tree: %#v", request.ArgumentTree)
 	}
@@ -59,9 +62,12 @@ func TestArgumentTreeRoundTrip(t *testing.T) {
 		if entry.Name == "Group" {
 			leaf := entry.Leafs[0].Leafs[0].Leafs[0]
 			condition := leaf.ApplicableWhen.Values[0]
-			if condition.Type != "NUMERIC" || condition.Value != float64(2) || leaf.Encoding.Length.ArgumentIdentifier != "size" {
+			if condition != float64(2) || leaf.Encoding.Length.ArgumentIdentifier != "size" {
 				t.Fatalf("unexpected leaf: %+v", leaf)
 			}
+		}
+		if entry.Name == "Extension" && entry.ApplicableWhen.Values[0] != true {
+			t.Fatalf("condition must contain a primitive boolean: %+v", entry.ApplicableWhen)
 		}
 	}
 	body, err := json.Marshal(request)
