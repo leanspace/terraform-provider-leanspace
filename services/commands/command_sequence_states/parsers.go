@@ -1,5 +1,7 @@
 package command_sequence_states
 
+import "github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
+
 func (state *CommandSequenceState) ToMap() map[string]any {
 	stateMap := make(map[string]any)
 	stateMap["id"] = state.ID
@@ -10,10 +12,20 @@ func (state *CommandSequenceState) ToMap() map[string]any {
 	stateMap["last_modified_at"] = state.LastModifiedAt
 	stateMap["last_modified_by"] = state.LastModifiedBy
 
+	if state.SecurityTags != nil {
+		stateMap["security_tags"] = state.SecurityTags
+	}
+
 	return stateMap
 }
 
 func (state *CommandSequenceState) FromMap(stateMap map[string]any) error {
+	if tagSet, ok := stateMap["security_tags"].(*schema.Set); ok {
+		state.SecurityTags = make([]string, tagSet.Len())
+		for index, tag := range tagSet.List() {
+			state.SecurityTags[index] = tag.(string)
+		}
+	}
 	state.ID = stateMap["id"].(string)
 	state.Name = stateMap["name"].(string)
 	state.ReadOnly = stateMap["read_only"].(bool)
