@@ -3,9 +3,10 @@ package event_criticalities
 import (
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
 	"github.com/leanspace/terraform-provider-leanspace/helper/general_objects"
+	"github.com/leanspace/terraform-provider-leanspace/provider"
 )
 
-var EventCriticalitiesSchema = map[string]*schema.Schema{
+var EventCriticalitiesSchema = provider.WithSecurityTagsSchema(map[string]*schema.Schema{
 	"id": {
 		Type:     schema.TypeString,
 		Computed: true,
@@ -41,7 +42,7 @@ var EventCriticalitiesSchema = map[string]*schema.Schema{
 		Description: "Indicates if the object is read-only",
 	},
 	"tags": general_objects.KeyValuesSchema,
-}
+})
 
 var dataSourceFilterSchema = map[string]*schema.Schema{
 	"tags": {

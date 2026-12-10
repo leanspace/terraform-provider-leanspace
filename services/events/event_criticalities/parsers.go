@@ -16,10 +16,19 @@ func (eventCriticality *EventCriticalities) ToMap() map[string]any {
 	eventCriticalityMap["last_modified_by"] = eventCriticality.LastModifiedBy
 	eventCriticalityMap["read_only"] = eventCriticality.ReadOnly
 	eventCriticalityMap["tags"] = helper.ParseToMaps(eventCriticality.Tags)
+	if eventCriticality.SecurityTags != nil {
+		eventCriticalityMap["security_tags"] = eventCriticality.SecurityTags
+	}
 	return eventCriticalityMap
 }
 
 func (eventCriticality *EventCriticalities) FromMap(eventCriticalityMap map[string]any) error {
+	if tagSet, ok := eventCriticalityMap["security_tags"].(*schema.Set); ok {
+		eventCriticality.SecurityTags = make([]string, tagSet.Len())
+		for index, tag := range tagSet.List() {
+			eventCriticality.SecurityTags[index] = tag.(string)
+		}
+	}
 	eventCriticality.ID = eventCriticalityMap["id"].(string)
 	eventCriticality.Name = eventCriticalityMap["name"].(string)
 	eventCriticality.CreatedAt = eventCriticalityMap["created_at"].(string)
