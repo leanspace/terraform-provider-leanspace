@@ -3,6 +3,7 @@ package command_states
 import "github.com/leanspace/terraform-provider-leanspace/helper/general_objects"
 
 type CommandState struct {
+	SecurityTags   []string                   `json:"-"`
 	ID             string                     `json:"id"`
 	Name           string                     `json:"name"`
 	ReadOnly       bool                       `json:"readOnly"`
@@ -14,3 +15,7 @@ type CommandState struct {
 }
 
 func (state *CommandState) GetID() string { return state.ID }
+
+func (state *CommandState) GetSecurityTags() []string { return state.SecurityTags }
+
+func (state *CommandState) SetSecurityTags(tags []string) { state.SecurityTags = tags }

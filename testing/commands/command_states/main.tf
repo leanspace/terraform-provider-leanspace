@@ -11,7 +11,8 @@ data "leanspace_command_states" "all" {
 }
 
 resource "leanspace_command_states" "created" {
-  name = "TERRAFORM_STATE"
+  security_tags = ["terraform_mission"]
+  name          = "TERRAFORM_STATE"
   tags {
     key   = "Team"
     value = "Buzz"

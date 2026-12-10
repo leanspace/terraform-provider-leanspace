@@ -17,10 +17,20 @@ func (state *CommandState) ToMap() map[string]any {
 	stateMap["last_modified_by"] = state.LastModifiedBy
 	stateMap["tags"] = helper.ParseToMaps(state.Tags)
 
+	if state.SecurityTags != nil {
+		stateMap["security_tags"] = state.SecurityTags
+	}
+
 	return stateMap
 }
 
 func (state *CommandState) FromMap(stateMap map[string]any) error {
+	if tagSet, ok := stateMap["security_tags"].(*schema.Set); ok {
+		state.SecurityTags = make([]string, tagSet.Len())
+		for index, tag := range tagSet.List() {
+			state.SecurityTags[index] = tag.(string)
+		}
+	}
 	state.ID = stateMap["id"].(string)
 	state.Name = stateMap["name"].(string)
 	state.ReadOnly = stateMap["read_only"].(bool)

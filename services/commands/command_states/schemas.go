@@ -5,6 +5,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/validation"
 	"github.com/leanspace/terraform-provider-leanspace/helper"
 	"github.com/leanspace/terraform-provider-leanspace/helper/general_objects"
+	"github.com/leanspace/terraform-provider-leanspace/provider"
 )
 
 var reservedLeanspaceStates = []string{"DRAFT", "STAGED", "QUEUED", "POPPED", "ABORTED"}
@@ -15,7 +16,7 @@ func validateStateName(value interface{}, key string) ([]string, []error) {
 	return append(stateNameWarnings, reservedStateWarnings...), append(stateNameErrors, reservedStateErrors...)
 }
 
-var commandStateSchema = map[string]*schema.Schema{
+var commandStateSchema = provider.WithSecurityTagsSchema(map[string]*schema.Schema{
 	"id": {
 		Type:     schema.TypeString,
 		Computed: true,
@@ -50,4 +51,4 @@ var commandStateSchema = map[string]*schema.Schema{
 		Description: "Who modified it the last",
 	},
 	"tags": general_objects.KeyValuesSchema,
-}
+})
