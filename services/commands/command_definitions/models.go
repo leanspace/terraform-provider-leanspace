@@ -37,8 +37,8 @@ type ArgumentTree struct {
 }
 
 type ApplicableWhen struct {
-	ArgumentIdentifier string                                `json:"argumentIdentifier"`
-	Values             []general_objects.ValueAttribute[any] `json:"values"`
+	ArgumentIdentifier string `json:"argumentIdentifier"`
+	Values             []any  `json:"values"`
 }
 
 type ArgumentEncoding struct {
