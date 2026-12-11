@@ -3,6 +3,7 @@ package streams
 import (
 	"github.com/leanspace/terraform-provider-leanspace/helper"
 	"github.com/leanspace/terraform-provider-leanspace/helper/general_objects"
+	"github.com/leanspace/terraform-provider-leanspace/provider"
 
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/validation"
@@ -28,7 +29,7 @@ var validLengthTypes = []string{
 	"FIXED", "DYNAMIC",
 }
 
-var StreamSchema = map[string]*schema.Schema{
+var StreamSchema = provider.WithSecurityTagsSchema(map[string]*schema.Schema{
 	"id": {
 		Type:     schema.TypeString,
 		Computed: true,
@@ -89,7 +90,7 @@ var StreamSchema = map[string]*schema.Schema{
 		Computed:    true,
 		Description: "Who modified it the last",
 	},
-}
+})
 
 var configurationSchema = map[string]*schema.Schema{
 	"endianness": {

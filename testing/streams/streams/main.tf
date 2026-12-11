@@ -28,9 +28,10 @@ data "leanspace_streams" "all" {
 }
 
 resource "leanspace_streams" "test" {
-  name        = "Terraform Stream"
-  description = "A complex stream, entirely created under terraform."
-  asset_id    = var.asset_id
+  name          = "Terraform Stream"
+  description   = "A complex stream, entirely created under terraform."
+  asset_id      = var.asset_id
+  security_tags = ["terraform_mission"]
   tags {
     key   = "CreatedBy"
     value = "Terraform"

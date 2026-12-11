@@ -16,9 +16,14 @@ type Stream struct {
 	CreatedBy      string                     `json:"createdBy"`
 	LastModifiedAt string                     `json:"lastModifiedAt"`
 	LastModifiedBy string                     `json:"lastModifiedBy"`
+	SecurityTags   []string                   `json:"-"`
 }
 
 func (stream *Stream) GetID() string { return stream.ID }
+
+func (stream *Stream) GetSecurityTags() []string { return stream.SecurityTags }
+
+func (stream *Stream) SetSecurityTags(tags []string) { stream.SecurityTags = tags }
 
 type Configuration struct {
 	Endianness   string                                          `json:"endianness"`
