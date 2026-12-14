@@ -12,6 +12,8 @@ import (
 	"github.com/leanspace/terraform-provider-leanspace/services/commands/command_sequence_states"
 	"github.com/leanspace/terraform-provider-leanspace/services/commands/command_states"
 	"github.com/leanspace/terraform-provider-leanspace/services/commands/release_queues"
+	"github.com/leanspace/terraform-provider-leanspace/services/commands/state_machine_transitions"
+	"github.com/leanspace/terraform-provider-leanspace/services/commands/state_machines"
 	"github.com/leanspace/terraform-provider-leanspace/services/dashboard/dashboards"
 	"github.com/leanspace/terraform-provider-leanspace/services/dashboard/widgets"
 	"github.com/leanspace/terraform-provider-leanspace/services/events/event_criticalities"
@@ -59,6 +61,8 @@ func AddDataTypes() {
 	release_queues.ReleaseQueueDataType.Subscribe()
 	command_sequence_states.CommandSequenceStateDataType.Subscribe()
 	command_states.CommandStateDataType.Subscribe()
+	state_machines.StateMachineDataType.Subscribe()
+	state_machine_transitions.StateMachineTransitionDataType.Subscribe()
 	dashboards.DashboardDataType.Subscribe()
 	members.MemberDataType.Subscribe()
 	metrics.MetricDataType.Subscribe()
