@@ -8,7 +8,7 @@ import (
 
 var StateMachineTransitionDataType = provider.DataSourceType[StateMachineTransition, *StateMachineTransition]{
 	ResourceIdentifier: "leanspace_commands_state_machine_transitions",
-	Path:               "commands-repository/state-machines",
+	Path:               basePath,
 	CreatePath:         createTransitionPath,
 	ReadPath:           readTransitionPath,
 	UpdatePath:         readTransitionPath,

@@ -18,7 +18,3 @@ type StateMachineTransition struct {
 func (transition *StateMachineTransition) GetID() string {
 	return transition.ID
 }
-
-func (transition *StateMachineTransition) SetID(id string) {
-	transition.ID = id
-}
