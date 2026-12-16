@@ -127,12 +127,7 @@ func (client GenericClient[T, PT]) Get(id string, readElement PT) (PT, error) {
 	path := fmt.Sprintf("%s/%s", client.Path, id)
 	if client.ReadPath != nil {
 		if readElement == nil {
-			readElement = new(T)
-		}
-		if readElement.GetID() == "" {
-			if idSetter, ok := any(readElement).(idSetter); ok {
-				idSetter.SetID(id)
-			}
+			return nil, fmt.Errorf("cannot build custom read path for resource %q: resource model is nil", id)
 		}
 		path = client.ReadPath(readElement)
 	}

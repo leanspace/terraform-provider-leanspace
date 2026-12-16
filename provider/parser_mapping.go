@@ -8,10 +8,6 @@ import (
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
 )
 
-type idSetter interface {
-	SetID(string)
-}
-
 type ParseableModel[T any] interface {
 	*T
 	helper.Parseable
