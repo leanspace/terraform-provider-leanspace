@@ -11,7 +11,7 @@ var PluginDataType = provider.DataSourceType[Plugin, *Plugin]{
 	Path:               "plugins-repository/plugins",
 	Schema:             pluginSchema,
 	FilterSchema:       dataSourceFilterSchema,
-	ReadPath: func(id string) string {
-		return fmt.Sprintf("plugins-repository/plugins/%s/metadata", id)
+	ReadPath: func(plugin *Plugin) string {
+		return fmt.Sprintf("plugins-repository/plugins/%s/metadata", plugin.ID)
 	},
 }

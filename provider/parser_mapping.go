@@ -8,6 +8,10 @@ import (
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
 )
 
+type idSetter interface {
+	SetID(string)
+}
+
 type ParseableModel[T any] interface {
 	*T
 	helper.Parseable
@@ -97,9 +101,9 @@ type GenericClient[T any, PT ParseableModel[T]] struct {
 	Client         *Client
 	Path           string
 	CreatePath     func(PT) string
-	ReadPath       func(string) string
-	DeletePath     func(string) string
-	UpdatePath     func(string) string
+	ReadPath       func(PT) string
+	DeletePath     func(PT) string
+	UpdatePath     func(PT) string
 	UpdateFunction func(*Client, string, PT) (PT, error)
 	CreateFunction func(*Client, PT) (PT, error)
 	IsUnique       bool `default:"false"`
@@ -115,14 +119,14 @@ type DataSourceType[T any, PT ParseableModel[T]] struct {
 	// This can be useful when the path to create a resource depends on the resource's owner (e.g. "nodes/NODE_ID/properties")
 	CreatePath func(PT) string
 	// Optional. A function that returns the path to which API reading requests are sent.
-	// This can be useful when the path to read from has extra subpaths (e.g. "plugins/PLUGIN_ID/metadata")
-	ReadPath func(string) string
+	// It receives the resource model so nested paths can use multiple resource fields.
+	ReadPath func(PT) string
 	// Optional. A function that returns the path to which API delete requests are sent.
-	// This can be useful when the path to delete from has extra subpaths (e.g. "LEAFSPACE/delete")
-	DeletePath func(string) string
+	// It receives the resource model so nested paths can use multiple resource fields.
+	DeletePath func(PT) string
 	// Optional. A function that returns the path to which API update requests are sent.
-	// This can be useful when the path to update from has extra subpaths (e.g. "LEAFSPACE/update")
-	UpdatePath func(string) string
+	// It receives the resource model so nested paths can use multiple resource fields.
+	UpdatePath func(PT) string
 	// Optional. A function that is called when an update is requested. This can be useful when the update
 	// request is different from the default Update request.
 	UpdateFunction func(*Client, string, PT) (PT, error)

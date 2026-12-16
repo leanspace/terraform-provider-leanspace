@@ -15,10 +15,10 @@ type StateMachineTransition struct {
 	LastModifiedBy    string `json:"lastModifiedBy"`
 }
 
-// The composite ID is necessary to pass both the state machine ID and transition ID as a single string identifier for ReadPath/UpdatePath/DeletePath operations.
 func (transition *StateMachineTransition) GetID() string {
-	if transition.StateMachineID == "" {
-		return transition.ID
-	}
-	return CompositeID(transition.StateMachineID, transition.ID)
+	return transition.ID
+}
+
+func (transition *StateMachineTransition) SetID(id string) {
+	transition.ID = id
 }
