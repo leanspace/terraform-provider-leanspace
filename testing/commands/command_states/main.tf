@@ -13,16 +13,16 @@ data "leanspace_command_states" "all" {
 resource "leanspace_command_states" "source" {
   name = "TERRAFORM_SOURCE_STATE"
   tags {
-    key   = "Team"
-    value = "Buzz"
+    key   = "Leanspace"
+    value = "value2"
   }
 }
 
 resource "leanspace_command_states" "destination" {
   name = "TERRAFORM_DESTINATION_STATE"
   tags {
-    key   = "Team"
-    value = "Buzz"
+    key   = "Leanspace"
+    value = "value1"
   }
 }
 

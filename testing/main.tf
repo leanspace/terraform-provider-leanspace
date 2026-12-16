@@ -38,7 +38,7 @@ module "command_states" {
   source = "./commands/command_states"
 }
 
-module "state_machines" {
+module "commands_state_machines" {
   source = "./commands/state_machines"
   release_queue_ids = [module.release_queues.test_release_queue.id]
   depends_on = [
@@ -46,15 +46,15 @@ module "state_machines" {
   ]
 }
 
-module "state_machine_transitions" {
+module "commands_state_machine_transitions" {
   source              = "./commands/state_machine_transitions"
-  state_machine_id    = module.state_machines.test_state_machine.id
+  state_machine_id    = module.commands_state_machines.test_state_machine.id
   stream_decoded_event_definition_id = module.event_definitions.test_stream_decoded_event_definition.id
   command_execution_time_event_definition_id = module.event_definitions.test_command_execution_time_event_definition.id
   source_state        = module.command_states.source.name
   destination_state   = module.command_states.destination.name
   depends_on = [
-    module.state_machines,
+    module.commands_state_machines,
     module.event_definitions,
     module.command_states
   ]
@@ -281,7 +281,7 @@ module "resources" {
   source    = "./resources/resources"
   asset_id  = module.nodes.satellite_node.id
   metric_id = module.metrics.test_numeric_metric.id
-  unit_id   = module.units.test_units.k.id
+  unit_id   = module.units.test_units.id
   depends_on = [
     module.nodes,
     module.metrics

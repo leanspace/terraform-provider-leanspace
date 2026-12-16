@@ -31,18 +31,16 @@ variable "destination_state" {
   description = "The name of an existing command state used as the destination transition ."
 }
 
-data "leanspace_state_machine_transitions" "all" {
+data "leanspace_commands_state_machine_transitions" "all" {
   filters {
-    state_machine_id  = var.state_machine_id
-    source_state      = var.source_state
-    destination_state = var.destination_state
+    state_machine_id   = var.state_machine_id
     page              = 0
     size              = 10
     sort              = ["id,asc"]
   }
 }
 
-resource "leanspace_state_machine_transitions" "command_execution_time_transition" {
+resource "leanspace_commands_state_machine_transitions" "command_execution_time_transition" {
   state_machine_id    = var.state_machine_id
   source_state        = var.source_state
   destination_state   = var.destination_state
@@ -51,7 +49,7 @@ resource "leanspace_state_machine_transitions" "command_execution_time_transitio
   type                = "COMMAND_EXECUTION_TIME"
 }
 
-resource "leanspace_state_machine_transitions" "stream_decoded_transition" {
+resource "leanspace_commands_state_machine_transitions" "stream_decoded_transition" {
   state_machine_id    = var.state_machine_id
   source_state        = var.source_state
   destination_state   = var.destination_state
@@ -60,9 +58,9 @@ resource "leanspace_state_machine_transitions" "stream_decoded_transition" {
 }
 
 output "test_command_execution_time_transition" {
-  value = leanspace_state_machine_transitions.command_execution_time_transition
+  value = leanspace_commands_state_machine_transitions.command_execution_time_transition
 }
 
 output "test_stream_decoded_transition" {
-  value = leanspace_state_machine_transitions.stream_decoded_transition
+  value = leanspace_commands_state_machine_transitions.stream_decoded_transition
 }

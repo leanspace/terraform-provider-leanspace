@@ -1,4 +1,4 @@
-data "leanspace_state_machines" "all" {
+data "leanspace_commands_state_machines" "all" {
   filters {
     release_queue_ids = []
     query             = ""

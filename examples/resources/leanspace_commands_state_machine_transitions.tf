@@ -18,16 +18,16 @@ variable "destination_state" {
   description = "The name of an existing command state used as the transition destination."
 }
 
-resource "leanspace_state_machine_transitions" "stream_decoded" {
-  state_machine_id    = leanspace_state_machines.test.id
+resource "leanspace_commands_state_machine_transitions" "stream_decoded" {
+  state_machine_id    = leanspace_commands_state_machines.test.id
   source_state        = var.source_state
   destination_state   = var.destination_state
   event_definition_id = var.stream_decoded_event_definition_id
   type                = "STREAM_DECODED"
 }
 
-resource "leanspace_state_machine_transitions" "command_execution_time" {
-  state_machine_id    = leanspace_state_machines.test.id
+resource "leanspace_commands_state_machine_transitions" "command_execution_time" {
+  state_machine_id    = leanspace_commands_state_machines.test.id
   source_state        = var.source_state
   destination_state   = var.destination_state
   event_definition_id = var.command_execution_time_event_definition_id

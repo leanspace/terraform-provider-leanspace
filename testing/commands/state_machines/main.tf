@@ -11,7 +11,7 @@ variable "release_queue_ids" {
   description = "The IDs of existing release queues."
 }
 
-data "leanspace_state_machines" "all" {
+data "leanspace_commands_state_machines" "all" {
   filters {
     release_queue_ids = []
     query             = ""
@@ -21,16 +21,16 @@ data "leanspace_state_machines" "all" {
   }
 }
 
-resource "leanspace_state_machines" "state_machine_no_release_queues" {
+resource "leanspace_commands_state_machines" "state_machine_no_release_queues" {
   name              = "Terraform State Machine without Release Queues"
   release_queue_ids = []
 }
 
-resource "leanspace_state_machines" "state_machine_with_release_queues" {
+resource "leanspace_commands_state_machines" "state_machine_with_release_queues" {
   name              = "Terraform State Machine with Release Queues"
   release_queue_ids = var.release_queue_ids
 }
 
 output "test_state_machine" {
-  value = leanspace_state_machines.state_machine_with_release_queues
+  value = leanspace_commands_state_machines.state_machine_with_release_queues
 }
