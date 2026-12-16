@@ -25,7 +25,7 @@ jobs:
           for resource_name in $resource_names
           do
               if [[ "$resource_name" == *"states" ]]; then
-                  services+="$resource_name?query=TERRAFORM_STATE,"
+                  services+="$resource_name?query=TERRAFORM_STATE%,"
               elif [[ "$resource_name" == "integration-leafspace/ground-stations/links" ]]; then
                   ground_station_id=$(cat ./testing/leaf_space_integration/link/ground_station/main.tf | sed -nE 's/ +leafspace_ground_station_id += +"([a-z0-9]+)"/\1/p')
                   services+="$resource_name?leafspaceGroundStationIds=$ground_station_id,"
@@ -49,4 +49,3 @@ jobs:
           script: |
             const clean_up = require('./.github/workflows/clean_up_script.js')
             await clean_up("${{ steps.fetch_endpoints.outputs.services }}",process.env.TF_VAR_tenant, process.env.TF_VAR_client_id, process.env.TF_VAR_client_secret)
-      

@@ -1,6 +1,9 @@
 package state_machines
 
-import "github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
+import (
+	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
+	"github.com/leanspace/terraform-provider-leanspace/helper"
+)
 
 func (machine *StateMachine) ToMap() map[string]any {
 	resourceMap := make(map[string]any)
@@ -39,13 +42,26 @@ func (machine *StateMachine) FromMap(resourceMap map[string]any) error {
 	for index, value := range resourceMap["release_queue_ids"].(*schema.Set).List() {
 		machine.ReleaseQueueIDs[index] = value.(string)
 	}
-	machine.Transitions = make([]StateMachineInnerTransition, resourceMap["transitions"].(*schema.Set).Len())
-	for index, value := range resourceMap["transitions"].(*schema.Set).List() {
-		machine.Transitions[index] = value.(StateMachineInnerTransition)
+	if transitions, err := helper.ParseFromMaps[StateMachineInnerTransition](resourceMap["transitions"].(*schema.Set).List()); err != nil {
+		return err
+	} else {
+		machine.Transitions = transitions
 	}
 	machine.CreatedAt = resourceMap["created_at"].(string)
 	machine.CreatedBy = resourceMap["created_by"].(string)
 	machine.LastModifiedAt = resourceMap["last_modified_at"].(string)
 	machine.LastModifiedBy = resourceMap["last_modified_by"].(string)
+	return nil
+}
+
+func (transition *StateMachineInnerTransition) FromMap(resourceMap map[string]any) error {
+	transition.ID = resourceMap["id"].(string)
+	transition.SourceState = resourceMap["source_state"].(string)
+	transition.DestinationState = resourceMap["destination_state"].(string)
+	transition.EventDefinitionID = resourceMap["event_definition_id"].(string)
+	transition.CreatedAt = resourceMap["created_at"].(string)
+	transition.CreatedBy = resourceMap["created_by"].(string)
+	transition.LastModifiedAt = resourceMap["last_modified_at"].(string)
+	transition.LastModifiedBy = resourceMap["last_modified_by"].(string)
 	return nil
 }

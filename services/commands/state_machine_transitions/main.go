@@ -19,6 +19,7 @@ var StateMachineTransitionDataType = provider.DataSourceType[StateMachineTransit
 }
 
 const compositeIDSeparator = ":"
+const basePath = "commands-repository/state-machines"
 
 // CompositeID generates a composite ID for a state machine transition using the format <stateMachineID>:<transitionID>.
 // The composite ID is necessary to pass both the state machine ID and transition ID as a single string identifier for ReadPath/UpdatePath/DeletePath operations.
@@ -35,17 +36,17 @@ func ParseCompositeID(id string) (string, string, error) {
 }
 
 func createTransitionPath(transition *StateMachineTransition) string {
-	return fmt.Sprintf("commands-repository/state-machines/%s/transitions", transition.StateMachineID)
+	return fmt.Sprintf("%s/%s/transitions", basePath, transition.StateMachineID)
 }
 
 func readTransitionPath(id string) string {
 	stateMachineID, transitionID, err := ParseCompositeID(id)
 	if err != nil {
-		return "commands-repository/state-machines/" + id + "/transitions"
+		return basePath + "/" + id + "/transitions"
 	}
 	return transitionPath(stateMachineID, transitionID)
 }
 
 func transitionPath(stateMachineID, transitionID string) string {
-	return fmt.Sprintf("commands-repository/state-machines/%s/transitions/%s", stateMachineID, transitionID)
+	return fmt.Sprintf("%s/%s/transitions/%s", basePath, stateMachineID, transitionID)
 }

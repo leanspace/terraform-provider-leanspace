@@ -11,7 +11,7 @@ data "leanspace_command_states" "all" {
 }
 
 resource "leanspace_command_states" "source" {
-  name = "TERRAFORM_SOURCE_STATE"
+  name = "TERRAFORM_STATE_SOURCE"
   tags {
     key   = "Leanspace"
     value = "value2"
@@ -19,7 +19,7 @@ resource "leanspace_command_states" "source" {
 }
 
 resource "leanspace_command_states" "destination" {
-  name = "TERRAFORM_DESTINATION_STATE"
+  name = "TERRAFORM_STATE_DESTINATION"
   tags {
     key   = "Leanspace"
     value = "value1"

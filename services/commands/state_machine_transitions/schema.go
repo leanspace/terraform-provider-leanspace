@@ -4,6 +4,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/validation"
 	"github.com/leanspace/terraform-provider-leanspace/helper"
+	"github.com/leanspace/terraform-provider-leanspace/helper/general_objects"
 )
 
 var stateMachineTransitionTypes = []string{"STREAM_DECODED", "COMMAND_EXECUTION_TIME"}
@@ -23,8 +24,7 @@ var stateMachineTransitionSchema = map[string]*schema.Schema{
 	"last_modified_by":    {Type: schema.TypeString, Computed: true},
 }
 
-var stateMachineTransitionFilterSchema = map[string]*schema.Schema{
-	"ids": {Type: schema.TypeList, Optional: true, Elem: &schema.Schema{Type: schema.TypeString, ValidateFunc: validation.IsUUID}},
+var stateMachineTransitionFilterSchema = general_objects.FilterSchema(map[string]*schema.Schema{
 	"types": {Type: schema.TypeList, Optional: true, Elem: &schema.Schema{Type: schema.TypeString,
 		ValidateFunc: validation.StringInSlice(stateMachineTransitionTypes, false),
 		Description:  helper.AllowedValuesToDescription(stateMachineTransitionTypes),
@@ -75,4 +75,4 @@ var stateMachineTransitionFilterSchema = map[string]*schema.Schema{
 		ValidateFunc: helper.IsValidTimeDateOrTimestamp,
 		Description:  "Filter on the State Machine Transition last modification date. State Machine Transitions with a last modification date lower or equals than the filter value will be selected (if they are not excluded by other filters). If you have no wish to use this field as a filter, either provide a null value or remove the field.",
 	},
-}
+})
