@@ -9,13 +9,13 @@ var LeafSpaceConnectionDataType = provider.DataSourceType[LeafSpaceConnection, *
 	Path:               path,
 	Schema:             leafSpaceConnectionSchema,
 	FilterSchema:       leafSpaceConnectionFilterSchema,
-	ReadPath: func(id string) string {
+	ReadPath: func(_ *LeafSpaceConnection) string {
 		return path
 	},
-	DeletePath: func(id string) string {
+	DeletePath: func(_ *LeafSpaceConnection) string {
 		return path
 	},
-	UpdatePath: func(id string) string {
+	UpdatePath: func(_ *LeafSpaceConnection) string {
 		return path
 	},
 	IsUnique: true,

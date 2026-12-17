@@ -9,13 +9,13 @@ var PassDelayConfigurationType = provider.DataSourceType[PassDelayConfiguration,
 	Path:               path,
 	Schema:             passDelayConfigurationSchema,
 	FilterSchema:       passDelayConfigurationFilterSchema,
-	ReadPath: func(id string) string {
+	ReadPath: func(_ *PassDelayConfiguration) string {
 		return path
 	},
-	DeletePath: func(id string) string {
+	DeletePath: func(_ *PassDelayConfiguration) string {
 		return path
 	},
-	UpdatePath: func(id string) string {
+	UpdatePath: func(_ *PassDelayConfiguration) string {
 		return path
 	},
 	IsUnique: true,

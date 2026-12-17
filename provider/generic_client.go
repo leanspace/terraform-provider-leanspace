@@ -126,7 +126,10 @@ func (client GenericClient[T, PT]) GetUnique() (PT, error) {
 func (client GenericClient[T, PT]) Get(id string, readElement PT) (PT, error) {
 	path := fmt.Sprintf("%s/%s", client.Path, id)
 	if client.ReadPath != nil {
-		path = client.ReadPath(id)
+		if readElement == nil {
+			return nil, fmt.Errorf("cannot build custom read path for resource %q: resource model is nil", id)
+		}
+		path = client.ReadPath(readElement)
 	}
 	req, err := http.NewRequest("GET", fmt.Sprintf("%s/%s", client.Client.HostURL, path), nil)
 	if err != nil {
@@ -212,7 +215,7 @@ func (client GenericClient[T, PT]) Update(elementId string, updateElement PT) (P
 		requestContent, contentType, err := client.encodeElement(updateElement, true)
 		path := fmt.Sprintf("%s/%s", client.Path, elementId)
 		if client.UpdatePath != nil {
-			path = client.UpdatePath(elementId)
+			path = client.UpdatePath(updateElement)
 		}
 		if err != nil {
 			return nil, err
@@ -257,7 +260,7 @@ func (client GenericClient[T, PT]) Delete(elementId string, element PT) error {
 	}
 	path := fmt.Sprintf("%s/%s", client.Path, elementId)
 	if client.DeletePath != nil {
-		path = client.DeletePath(elementId)
+		path = client.DeletePath(element)
 	}
 	req, err := http.NewRequest("DELETE", fmt.Sprintf("%s/%s", client.Client.HostURL, path), nil)
 	if err != nil {
