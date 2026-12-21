@@ -13,10 +13,11 @@ description: |-
 
 ```terraform
 resource "leanspace_events_definitions" "event" {
-  name        = "Terraform Event Definition"
-  source      = "STREAM_DECODED"
-  state       = "ACTIVE"
-  description = "A complex event definition, entirely created under terraform."
+  security_tags = ["terraform_mission"]
+  name          = "Terraform Event Definition"
+  source        = "STREAM_DECODED"
+  state         = "ACTIVE"
+  description   = "A complex event definition, entirely created under terraform."
   # criticality = "HIGH"  # Optional: Define the criticality level
   rules {
     operator = "EQUAL_TO"
@@ -41,7 +42,7 @@ resource "leanspace_events_definitions" "event" {
 ### Required
 
 - `name` (String)
-- `source` (String) it must be one of these values: COMMAND_STATE_CHANGED, MONITOR_TRIGGERED, PASS_AOS, PASS_LOS, PASS_STATE_CHANGED, STREAM_DECODED, CUSTOM, FILE_UPLOADED, RELEASE_QUEUE_COMMAND_ENQUEUED
+- `source` (String) it must be one of these values: COMMAND_STATE_CHANGED, MONITOR_TRIGGERED, PASS_AOS, PASS_LOS, PASS_STATE_CHANGED, STREAM_DECODED, CUSTOM, FILE_UPLOADED, RELEASE_QUEUE_COMMAND_ENQUEUED, RELEASE_QUEUE_LOCKED, RELEASE_QUEUE_UNLOCKED, COMMAND_EXECUTION_TIME
 - `state` (String) it must be one of these values: ACTIVE, INACTIVE
 
 ### Optional
@@ -49,6 +50,7 @@ resource "leanspace_events_definitions" "event" {
 - `criticality` (String)
 - `description` (String)
 - `rules` (Block Set) (see [below for nested schema](#nestedblock--rules))
+- `security_tags` (Set of String) Complete security-tag collection. Omit on creation to leave tags unchanged; an explicit empty set clears tags. Removing this attribute after managing tags also clears the collection. Refresh and import retrieve actual tags.
 - `tags` (Block Set) (see [below for nested schema](#nestedblock--tags))
 
 ### Read-Only
