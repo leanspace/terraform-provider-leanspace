@@ -3,25 +3,38 @@ package command_definitions
 import "github.com/leanspace/terraform-provider-leanspace/helper/general_objects"
 
 type CommandDefinition struct {
-	ID             string           `json:"id"`
-	NodeId         string           `json:"nodeId"`
-	Name           string           `json:"name"`
-	Description    string           `json:"description,omitempty"`
-	Identifier     string           `json:"identifier,omitempty"`
-	Encoding       *CommandEncoding `json:"encoding,omitempty"`
-	ArgumentTree   []ArgumentTree   `json:"argumentTree,omitempty"`
-	Metadata       []Metadata[any]  `json:"metadata,omitempty"`
-	Arguments      []Argument[any]  `json:"arguments,omitempty"`
-	CreatedAt      string           `json:"createdAt"`
-	CreatedBy      string           `json:"createdBy"`
-	LastModifiedAt string           `json:"lastModifiedAt"`
-	LastModifiedBy string           `json:"lastModifiedBy"`
+	ID                          string                       `json:"id"`
+	NodeId                      string                       `json:"nodeId"`
+	Name                        string                       `json:"name"`
+	Description                 string                       `json:"description,omitempty"`
+	Identifier                  string                       `json:"identifier,omitempty"`
+	Encoding                    *CommandEncoding             `json:"encoding,omitempty"`
+	PreTransmissionVerification *PreTransmissionVerification `json:"preTransmissionVerification,omitempty"`
+	ArgumentTree                []ArgumentTree               `json:"argumentTree,omitempty"`
+	Metadata                    []Metadata[any]              `json:"metadata,omitempty"`
+	Arguments                   []Argument[any]              `json:"arguments,omitempty"`
+	CreatedAt                   string                       `json:"createdAt"`
+	CreatedBy                   string                       `json:"createdBy"`
+	LastModifiedAt              string                       `json:"lastModifiedAt"`
+	LastModifiedBy              string                       `json:"lastModifiedBy"`
 }
 
 func (cmdDefinition *CommandDefinition) GetID() string { return cmdDefinition.ID }
 
 type CommandEncoding struct {
 	Endianness string `json:"endianness"`
+}
+
+type PreTransmissionVerification struct {
+	DefaultEnabled bool               `json:"defaultEnabled"`
+	Rules          []VerificationRule `json:"rules"`
+}
+
+type VerificationRule struct {
+	ID                 string  `json:"id,omitempty"`
+	MetricID           string  `json:"metricId"`
+	ComparisonOperator string  `json:"comparisonOperator"`
+	ComparisonValue    float64 `json:"comparisonValue"`
 }
 
 type ArgumentTree struct {

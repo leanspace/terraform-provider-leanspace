@@ -20,6 +20,12 @@ func (commandDefinition *CommandDefinition) ToMap() map[string]any {
 	if commandDefinition.Encoding != nil {
 		commandDefinitionMap["encoding"] = []any{map[string]any{"endianness": commandDefinition.Encoding.Endianness}}
 	}
+	if verification := commandDefinition.PreTransmissionVerification; verification != nil {
+		commandDefinitionMap["pre_transmission_verification"] = []any{map[string]any{
+			"default_enabled": verification.DefaultEnabled,
+			"rules":           helper.ParseToMaps(verification.Rules),
+		}}
+	}
 	if commandDefinition.ArgumentTree != nil {
 		commandDefinitionMap["argument_tree"] = helper.ParseToMaps(commandDefinition.ArgumentTree)
 	}
@@ -31,6 +37,22 @@ func (commandDefinition *CommandDefinition) ToMap() map[string]any {
 	}
 
 	return commandDefinitionMap
+}
+
+func (rule VerificationRule) ToMap() map[string]any {
+	return map[string]any{
+		"id":                  rule.ID,
+		"metric_id":           rule.MetricID,
+		"comparison_operator": rule.ComparisonOperator,
+		"comparison_value":    rule.ComparisonValue,
+	}
+}
+
+func (rule *VerificationRule) FromMap(fields map[string]any) error {
+	rule.MetricID = fields["metric_id"].(string)
+	rule.ComparisonOperator = fields["comparison_operator"].(string)
+	rule.ComparisonValue = fields["comparison_value"].(float64)
+	return nil
 }
 
 func (metadata Metadata[T]) ToMap() map[string]any {
@@ -64,6 +86,16 @@ func (commandDefinition *CommandDefinition) FromMap(cmdDefinitionMap map[string]
 	commandDefinition.LastModifiedBy = cmdDefinitionMap["last_modified_by"].(string)
 	if encoding := block(cmdDefinitionMap, "encoding"); encoding != nil {
 		commandDefinition.Encoding = &CommandEncoding{Endianness: encoding["endianness"].(string)}
+	}
+	if verification := block(cmdDefinitionMap, "pre_transmission_verification"); verification != nil {
+		rules, err := helper.ParseFromMaps[VerificationRule](verification["rules"].([]any))
+		if err != nil {
+			return err
+		}
+		commandDefinition.PreTransmissionVerification = &PreTransmissionVerification{
+			DefaultEnabled: verification["default_enabled"].(bool),
+			Rules:          rules,
+		}
 	}
 	if tree, ok := cmdDefinitionMap["argument_tree"].(*schema.Set); ok {
 		entries, err := helper.ParseFromMaps[ArgumentTree](tree.List())
