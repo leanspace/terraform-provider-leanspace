@@ -79,8 +79,9 @@ module "leaf_space_contact_reservation_status_mappings" {
 }
 
 module "command_definitions" {
-  source  = "./commands/command_definitions"
-  node_id = module.nodes.satellite_node.id
+  source            = "./commands/command_definitions"
+  node_id           = module.nodes.satellite_node.id
+  numeric_metric_id = module.metrics.test_numeric_metric.id
   depends_on = [
     module.nodes
   ]

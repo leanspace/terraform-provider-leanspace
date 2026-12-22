@@ -6,6 +6,11 @@ terraform {
   }
 }
 
+variable "numeric_metric_id" {
+  type        = string
+  description = "The numeric metric checked before transmission."
+}
+
 variable "node_id" {
   type        = string
   description = "The ID of the node to which the command definitions will be added."
@@ -30,6 +35,21 @@ resource "leanspace_command_definitions" "encoded" {
   name       = "Terraform Encoded Command"
   node_id    = var.node_id
   identifier = "TERRA_ENCODED_CMD"
+
+  pre_transmission_verification {
+    default_enabled = true
+
+    rules {
+      metric_id           = var.numeric_metric_id
+      comparison_operator = "LESSER_THAN"
+      comparison_value    = 42.5
+    }
+    rules {
+      metric_id           = var.numeric_metric_id
+      comparison_operator = "GREATER_THAN_OR_EQUAL_TO"
+      comparison_value    = 0
+    }
+  }
 
   encoding {
     endianness = "BE"
