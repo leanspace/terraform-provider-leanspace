@@ -6,6 +6,7 @@ type Route struct {
 	ID             string                     `json:"id"`
 	Name           string                     `json:"name"`
 	Description    string                     `json:"description,omitempty"`
+	PassMappings   []PassMapping              `json:"passMappings"`
 	Tags           []general_objects.KeyValue `json:"tags,omitempty"`
 	Definition     Definition                 `json:"definition"`
 	RouteInstances []RouteInstance            `json:"routeInstances,omitempty"`
@@ -17,6 +18,11 @@ type Route struct {
 }
 
 func (route *Route) GetID() string { return route.ID }
+
+type PassMapping struct {
+	DestinationAssetID string `json:"destinationAssetId"`
+	GatewayAssetID     string `json:"gatewayAssetId"`
+}
 
 type Definition struct {
 	Configuration    string  `json:"configuration"`

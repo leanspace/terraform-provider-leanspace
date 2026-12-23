@@ -254,9 +254,11 @@ module "plan_templates" {
 }
 
 module "routes" {
-  source             = "./routes/routes"
-  processor_ids      = [module.processors.test_create_processor.id]
-  service_account_id = values(module.service_accounts.test_service_accounts)[0].id
+  destination_asset_id = module.nodes.satellite_node.id
+  gateway_asset_id     = module.nodes.groundstation_node.id
+  source               = "./routes/routes"
+  processor_ids        = [module.processors.test_create_processor.id]
+  service_account_id   = values(module.service_accounts.test_service_accounts)[0].id
 }
 
 module "processors" {
