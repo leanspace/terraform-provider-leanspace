@@ -12,6 +12,7 @@ func (route *Route) ToMap() map[string]any {
 	routeMap["id"] = route.ID
 	routeMap["name"] = route.Name
 	routeMap["description"] = route.Description
+	routeMap["pass_mappings"] = helper.ParseToMaps(route.PassMappings)
 	routeMap["tags"] = helper.ParseToMaps(route.Tags)
 	routeMap["definition"] = []any{route.Definition.ToMap()}
 	routeMap["route_instances"] = helper.ParseToMaps(route.RouteInstances)
@@ -23,6 +24,19 @@ func (route *Route) ToMap() map[string]any {
 	routeMap["last_modified_by"] = route.LastModifiedBy
 
 	return routeMap
+}
+
+func (mapping *PassMapping) ToMap() map[string]any {
+	return map[string]any{
+		"destination_asset_id": mapping.DestinationAssetID,
+		"gateway_asset_id":     mapping.GatewayAssetID,
+	}
+}
+
+func (mapping *PassMapping) FromMap(m map[string]any) error {
+	mapping.DestinationAssetID = m["destination_asset_id"].(string)
+	mapping.GatewayAssetID = m["gateway_asset_id"].(string)
+	return nil
 }
 
 func (definition *Definition) ToMap() map[string]any {
@@ -59,6 +73,11 @@ func (route *Route) FromMap(routeMap map[string]any) error {
 	route.ID = routeMap["id"].(string)
 	route.Name = routeMap["name"].(string)
 	route.Description = routeMap["description"].(string)
+	mappings, err := helper.ParseFromMaps[PassMapping](routeMap["pass_mappings"].(*schema.Set).List())
+	if err != nil {
+		return err
+	}
+	route.PassMappings = mappings
 	if tags, err := helper.ParseFromMaps[general_objects.KeyValue](routeMap["tags"].(*schema.Set).List()); err != nil {
 		return err
 	} else {

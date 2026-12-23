@@ -1,3 +1,11 @@
+variable "destination_asset_id" {
+  type = string
+}
+
+variable "gateway_asset_id" {
+  type = string
+}
+
 variable "processor_ids" {
   type        = list(string)
   default     = []
@@ -7,6 +15,10 @@ variable "processor_ids" {
 resource "leanspace_routes" "test_create_route" {
   name        = "Terraform Route"
   description = "This is a Route created through terraform!"
+  pass_mappings {
+    destination_asset_id = var.destination_asset_id
+    gateway_asset_id     = var.gateway_asset_id
+  }
   definition {
     configuration = trimspace(<<EOT
 - route:
