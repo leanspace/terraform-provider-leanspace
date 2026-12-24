@@ -28,9 +28,9 @@ import (
 	"github.com/leanspace/terraform-provider-leanspace/services/orbits/areas_of_interest"
 	"github.com/leanspace/terraform-provider-leanspace/services/orbits/orbits"
 	"github.com/leanspace/terraform-provider-leanspace/services/orbits/sensors"
-	"github.com/leanspace/terraform-provider-leanspace/services/pass/contact_states"
-	"github.com/leanspace/terraform-provider-leanspace/services/pass/pass_delay_configuration"
-	"github.com/leanspace/terraform-provider-leanspace/services/pass/pass_states"
+	"github.com/leanspace/terraform-provider-leanspace/services/passes/contact_states"
+	"github.com/leanspace/terraform-provider-leanspace/services/passes/pass_scheduling_configuration"
+	"github.com/leanspace/terraform-provider-leanspace/services/passes/pass_states"
 	"github.com/leanspace/terraform-provider-leanspace/services/plans/plan_states"
 	"github.com/leanspace/terraform-provider-leanspace/services/plans/plan_templates"
 	"github.com/leanspace/terraform-provider-leanspace/services/plugins/generic_plugins"
@@ -82,7 +82,7 @@ func AddDataTypes() {
 	plan_templates.PlanTemplateDataType.Subscribe()
 	pass_states.PassStateDataType.Subscribe()
 	contact_states.ContactStateDataType.Subscribe()
-	pass_delay_configuration.PassDelayConfigurationType.Subscribe()
+	pass_scheduling_configuration.PassSchedulingConfigurationType.Subscribe()
 	activity_states.ActivityStateDataType.Subscribe()
 	routes.RouteDataType.Subscribe()
 	processors.ProcessorDataType.Subscribe()

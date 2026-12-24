@@ -1,0 +1,1 @@
+data "leanspace_pass_scheduling_configuration" "scheduling" {}
