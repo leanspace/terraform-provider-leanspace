@@ -253,6 +253,9 @@ func (client GenericClient[T, PT]) Update(elementId string, updateElement PT) (P
 }
 
 func (client GenericClient[T, PT]) Delete(elementId string, element PT) error {
+	if client.DeleteFunction != nil {
+		return client.DeleteFunction(client.Client, elementId, element)
+	}
 	if preDelete, ok := any(element).(PreDeleteModel); ok {
 		if err := preDelete.PreDeleteProcess(client.Client, element); err != nil {
 			return err

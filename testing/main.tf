@@ -343,8 +343,8 @@ module "request_states" {
   source = "./requests/request_states/"
 }
 
-module "leanspace_pass_delay_configuration" {
-  source = "./pass/pass_delay_configuration"
+module "leanspace_pass_scheduling_configuration" {
+  source = "./passes/pass_scheduling_configuration"
 }
 
 module "leanspace_areas_of_interest" {

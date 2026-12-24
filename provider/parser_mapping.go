@@ -102,6 +102,7 @@ type GenericClient[T any, PT ParseableModel[T]] struct {
 	UpdatePath     func(PT) string
 	UpdateFunction func(*Client, string, PT) (PT, error)
 	CreateFunction func(*Client, PT) (PT, error)
+	DeleteFunction func(*Client, string, PT) error
 	IsUnique       bool `default:"false"`
 }
 
@@ -129,6 +130,10 @@ type DataSourceType[T any, PT ParseableModel[T]] struct {
 	// Optional. A function that is called when an update is requested. This can be useful when the update
 	// request is different from the default Create request.
 	CreateFunction func(*Client, PT) (PT, error)
+	// Optional. A function that is called when a delete is requested. This can be useful when the remote
+	// API does not expose a delete endpoint: the function can then be a no-op, and destroying the
+	// resource will only remove it from the Terraform state.
+	DeleteFunction func(*Client, string, PT) error
 	// The schema to represent the data
 	Schema map[string]*schema.Schema
 	// The filters used for this resource's data source. The only allowed fields are primitives and lists of
@@ -153,6 +158,7 @@ func (dataSource DataSourceType[T, PT]) convert(client *Client) GenericClient[T,
 		UpdatePath:     dataSource.UpdatePath,
 		UpdateFunction: dataSource.UpdateFunction,
 		CreateFunction: dataSource.CreateFunction,
+		DeleteFunction: dataSource.DeleteFunction,
 		IsUnique:       dataSource.IsUnique,
 	}
 }
