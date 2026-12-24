@@ -25,6 +25,16 @@ var routeSchema = map[string]*schema.Schema{
 	},
 	"tags": general_objects.KeyValuesSchema,
 
+	"pass_mappings": {
+		Type:        schema.TypeSet,
+		Optional:    true,
+		MaxItems:    500,
+		Description: "Asset pairs for which this route is a default. The destination and gateway must be different assets.",
+		Elem: &schema.Resource{Schema: map[string]*schema.Schema{
+			"destination_asset_id": {Type: schema.TypeString, Required: true, ValidateFunc: validation.IsUUID},
+			"gateway_asset_id":     {Type: schema.TypeString, Required: true, ValidateFunc: validation.IsUUID},
+		}},
+	},
 	"definition": {
 		Type:     schema.TypeList,
 		Required: true,
@@ -149,6 +159,24 @@ var routeInstanceSchema = map[string]*schema.Schema{
 }
 
 var dataSourceFilterSchema = map[string]*schema.Schema{
+	"destination_asset_ids": {
+		Type:        schema.TypeList,
+		Optional:    true,
+		Description: "Match any of the supplied destination asset IDs. Both asset filters must match the same Pass mapping.",
+		Elem: &schema.Schema{
+			Type:         schema.TypeString,
+			ValidateFunc: validation.IsUUID,
+		},
+	},
+	"gateway_asset_ids": {
+		Type:        schema.TypeList,
+		Optional:    true,
+		Description: "Match any of the supplied gateway asset IDs. Both asset filters must match the same Pass mapping.",
+		Elem: &schema.Schema{
+			Type:         schema.TypeString,
+			ValidateFunc: validation.IsUUID,
+		},
+	},
 	"ids": {
 		Type:     schema.TypeList,
 		Optional: true,
