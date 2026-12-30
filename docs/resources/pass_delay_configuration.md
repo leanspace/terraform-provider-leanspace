@@ -2,7 +2,7 @@
 page_title: "leanspace_pass_delay_configuration Resource - terraform-provider-leanspace"
 subcategory: ""
 description: |-
-  
+
 ---
 
 # leanspace_pass_delay_configuration (Resource)
