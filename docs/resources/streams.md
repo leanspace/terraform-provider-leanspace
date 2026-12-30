@@ -29,6 +29,7 @@ resource "leanspace_streams" "stream" {
     key   = "CreatedBy"
     value = "Terraform"
   }
+  security_tags = ["terraform_mission"]
 
   configuration {
     endianness = "BE"
@@ -160,6 +161,7 @@ resource "leanspace_streams" "stream" {
 
 - `description` (String)
 - `mappings` (Block Set) (see [below for nested schema](#nestedblock--mappings))
+- `security_tags` (Set of String) Complete security-tag collection. Omit on creation to leave tags unchanged; an explicit empty set clears tags. Removing this attribute after managing tags also clears the collection. Refresh and import retrieve actual tags.
 - `tags` (Block Set) (see [below for nested schema](#nestedblock--tags))
 
 ### Read-Only

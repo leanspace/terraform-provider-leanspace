@@ -72,10 +72,12 @@ Optional:
 
 Read-Only:
 
+- `argument_tree` (Set of Object) (see [below for nested schema](#nestedobjatt--content--argument_tree))
 - `arguments` (Set of Object) (see [below for nested schema](#nestedobjatt--content--arguments))
 - `created_at` (String)
 - `created_by` (String)
 - `description` (String)
+- `encoding` (List of Object) (see [below for nested schema](#nestedobjatt--content--encoding))
 - `id` (String)
 - `identifier` (String)
 - `last_modified_at` (String)
@@ -83,6 +85,565 @@ Read-Only:
 - `metadata` (Set of Object) (see [below for nested schema](#nestedobjatt--content--metadata))
 - `name` (String)
 - `node_id` (String)
+
+<a id="nestedobjatt--content--argument_tree"></a>
+### Nested Schema for `content.argument_tree`
+
+Read-Only:
+
+- `applicable_when` (List of Object) (see [below for nested schema](#nestedobjatt--content--argument_tree--applicable_when))
+- `argument_tree_type` (String)
+- `attributes` (List of Object) (see [below for nested schema](#nestedobjatt--content--argument_tree--attributes))
+- `description` (String)
+- `encoding` (List of Object) (see [below for nested schema](#nestedobjatt--content--argument_tree--encoding))
+- `id` (String)
+- `identifier` (String)
+- `leafs` (Set of Object) (see [below for nested schema](#nestedobjatt--content--argument_tree--leafs))
+- `name` (String)
+
+<a id="nestedobjatt--content--argument_tree--applicable_when"></a>
+### Nested Schema for `content.argument_tree.applicable_when`
+
+Read-Only:
+
+- `argument_identifier` (String)
+- `values` (List of String)
+
+
+<a id="nestedobjatt--content--argument_tree--attributes"></a>
+### Nested Schema for `content.argument_tree.attributes`
+
+Read-Only:
+
+- `after` (String)
+- `before` (String)
+- `constraint` (List of Object) (see [below for nested schema](#nestedobjatt--content--argument_tree--attributes--constraint))
+- `default_value` (String)
+- `fields` (List of Object) (see [below for nested schema](#nestedobjatt--content--argument_tree--attributes--fields))
+- `max` (Number)
+- `max_length` (Number)
+- `max_size` (Number)
+- `min` (Number)
+- `min_length` (Number)
+- `min_size` (Number)
+- `options` (Map of String)
+- `pattern` (String)
+- `precision` (Number)
+- `required` (Boolean)
+- `scale` (Number)
+- `type` (String)
+- `unique` (Boolean)
+- `unit_id` (String)
+
+<a id="nestedobjatt--content--argument_tree--attributes--constraint"></a>
+### Nested Schema for `content.argument_tree.attributes.unit_id`
+
+Read-Only:
+
+- `after` (String)
+- `before` (String)
+- `max` (Number)
+- `max_length` (Number)
+- `min` (Number)
+- `min_length` (Number)
+- `options` (Map of String)
+- `pattern` (String)
+- `precision` (Number)
+- `required` (Boolean)
+- `scale` (Number)
+- `type` (String)
+- `unit_id` (String)
+
+
+<a id="nestedobjatt--content--argument_tree--attributes--fields"></a>
+### Nested Schema for `content.argument_tree.attributes.unit_id`
+
+Read-Only:
+
+- `elevation` (List of Object) (see [below for nested schema](#nestedobjatt--content--argument_tree--attributes--unit_id--elevation))
+- `latitude` (List of Object) (see [below for nested schema](#nestedobjatt--content--argument_tree--attributes--unit_id--latitude))
+- `longitude` (List of Object) (see [below for nested schema](#nestedobjatt--content--argument_tree--attributes--unit_id--longitude))
+
+<a id="nestedobjatt--content--argument_tree--attributes--unit_id--elevation"></a>
+### Nested Schema for `content.argument_tree.attributes.unit_id.elevation`
+
+Read-Only:
+
+- `default_value` (String)
+- `max` (Number)
+- `min` (Number)
+- `precision` (Number)
+- `scale` (Number)
+- `unit_id` (String)
+
+
+<a id="nestedobjatt--content--argument_tree--attributes--unit_id--latitude"></a>
+### Nested Schema for `content.argument_tree.attributes.unit_id.latitude`
+
+Read-Only:
+
+- `default_value` (String)
+- `max` (Number)
+- `min` (Number)
+- `precision` (Number)
+- `scale` (Number)
+- `unit_id` (String)
+
+
+<a id="nestedobjatt--content--argument_tree--attributes--unit_id--longitude"></a>
+### Nested Schema for `content.argument_tree.attributes.unit_id.longitude`
+
+Read-Only:
+
+- `default_value` (String)
+- `max` (Number)
+- `min` (Number)
+- `precision` (Number)
+- `scale` (Number)
+- `unit_id` (String)
+
+
+
+
+<a id="nestedobjatt--content--argument_tree--encoding"></a>
+### Nested Schema for `content.argument_tree.encoding`
+
+Read-Only:
+
+- `data_type` (String)
+- `length` (List of Object) (see [below for nested schema](#nestedobjatt--content--argument_tree--encoding--length))
+
+<a id="nestedobjatt--content--argument_tree--encoding--length"></a>
+### Nested Schema for `content.argument_tree.encoding.length`
+
+Read-Only:
+
+- `argument_identifier` (String)
+- `type` (String)
+- `unit` (String)
+- `value` (Number)
+
+
+
+<a id="nestedobjatt--content--argument_tree--leafs"></a>
+### Nested Schema for `content.argument_tree.leafs`
+
+Read-Only:
+
+- `applicable_when` (List of Object) (see [below for nested schema](#nestedobjatt--content--argument_tree--leafs--applicable_when))
+- `argument_tree_type` (String)
+- `attributes` (List of Object) (see [below for nested schema](#nestedobjatt--content--argument_tree--leafs--attributes))
+- `description` (String)
+- `encoding` (List of Object) (see [below for nested schema](#nestedobjatt--content--argument_tree--leafs--encoding))
+- `id` (String)
+- `identifier` (String)
+- `leafs` (Set of Object) (see [below for nested schema](#nestedobjatt--content--argument_tree--leafs--leafs))
+- `name` (String)
+
+<a id="nestedobjatt--content--argument_tree--leafs--applicable_when"></a>
+### Nested Schema for `content.argument_tree.leafs.name`
+
+Read-Only:
+
+- `argument_identifier` (String)
+- `values` (List of String)
+
+
+<a id="nestedobjatt--content--argument_tree--leafs--attributes"></a>
+### Nested Schema for `content.argument_tree.leafs.name`
+
+Read-Only:
+
+- `after` (String)
+- `before` (String)
+- `constraint` (List of Object) (see [below for nested schema](#nestedobjatt--content--argument_tree--leafs--name--constraint))
+- `default_value` (String)
+- `fields` (List of Object) (see [below for nested schema](#nestedobjatt--content--argument_tree--leafs--name--fields))
+- `max` (Number)
+- `max_length` (Number)
+- `max_size` (Number)
+- `min` (Number)
+- `min_length` (Number)
+- `min_size` (Number)
+- `options` (Map of String)
+- `pattern` (String)
+- `precision` (Number)
+- `required` (Boolean)
+- `scale` (Number)
+- `type` (String)
+- `unique` (Boolean)
+- `unit_id` (String)
+
+<a id="nestedobjatt--content--argument_tree--leafs--name--constraint"></a>
+### Nested Schema for `content.argument_tree.leafs.name.constraint`
+
+Read-Only:
+
+- `after` (String)
+- `before` (String)
+- `max` (Number)
+- `max_length` (Number)
+- `min` (Number)
+- `min_length` (Number)
+- `options` (Map of String)
+- `pattern` (String)
+- `precision` (Number)
+- `required` (Boolean)
+- `scale` (Number)
+- `type` (String)
+- `unit_id` (String)
+
+
+<a id="nestedobjatt--content--argument_tree--leafs--name--fields"></a>
+### Nested Schema for `content.argument_tree.leafs.name.fields`
+
+Read-Only:
+
+- `elevation` (List of Object) (see [below for nested schema](#nestedobjatt--content--argument_tree--leafs--name--fields--elevation))
+- `latitude` (List of Object) (see [below for nested schema](#nestedobjatt--content--argument_tree--leafs--name--fields--latitude))
+- `longitude` (List of Object) (see [below for nested schema](#nestedobjatt--content--argument_tree--leafs--name--fields--longitude))
+
+<a id="nestedobjatt--content--argument_tree--leafs--name--fields--elevation"></a>
+### Nested Schema for `content.argument_tree.leafs.name.fields.longitude`
+
+Read-Only:
+
+- `default_value` (String)
+- `max` (Number)
+- `min` (Number)
+- `precision` (Number)
+- `scale` (Number)
+- `unit_id` (String)
+
+
+<a id="nestedobjatt--content--argument_tree--leafs--name--fields--latitude"></a>
+### Nested Schema for `content.argument_tree.leafs.name.fields.longitude`
+
+Read-Only:
+
+- `default_value` (String)
+- `max` (Number)
+- `min` (Number)
+- `precision` (Number)
+- `scale` (Number)
+- `unit_id` (String)
+
+
+<a id="nestedobjatt--content--argument_tree--leafs--name--fields--longitude"></a>
+### Nested Schema for `content.argument_tree.leafs.name.fields.longitude`
+
+Read-Only:
+
+- `default_value` (String)
+- `max` (Number)
+- `min` (Number)
+- `precision` (Number)
+- `scale` (Number)
+- `unit_id` (String)
+
+
+
+
+<a id="nestedobjatt--content--argument_tree--leafs--encoding"></a>
+### Nested Schema for `content.argument_tree.leafs.name`
+
+Read-Only:
+
+- `data_type` (String)
+- `length` (List of Object) (see [below for nested schema](#nestedobjatt--content--argument_tree--leafs--name--length))
+
+<a id="nestedobjatt--content--argument_tree--leafs--name--length"></a>
+### Nested Schema for `content.argument_tree.leafs.name.length`
+
+Read-Only:
+
+- `argument_identifier` (String)
+- `type` (String)
+- `unit` (String)
+- `value` (Number)
+
+
+
+<a id="nestedobjatt--content--argument_tree--leafs--leafs"></a>
+### Nested Schema for `content.argument_tree.leafs.name`
+
+Read-Only:
+
+- `applicable_when` (List of Object) (see [below for nested schema](#nestedobjatt--content--argument_tree--leafs--name--applicable_when))
+- `argument_tree_type` (String)
+- `attributes` (List of Object) (see [below for nested schema](#nestedobjatt--content--argument_tree--leafs--name--attributes))
+- `description` (String)
+- `encoding` (List of Object) (see [below for nested schema](#nestedobjatt--content--argument_tree--leafs--name--encoding))
+- `id` (String)
+- `identifier` (String)
+- `leafs` (Set of Object) (see [below for nested schema](#nestedobjatt--content--argument_tree--leafs--name--leafs))
+- `name` (String)
+
+<a id="nestedobjatt--content--argument_tree--leafs--name--applicable_when"></a>
+### Nested Schema for `content.argument_tree.leafs.name.applicable_when`
+
+Read-Only:
+
+- `argument_identifier` (String)
+- `values` (List of String)
+
+
+<a id="nestedobjatt--content--argument_tree--leafs--name--attributes"></a>
+### Nested Schema for `content.argument_tree.leafs.name.attributes`
+
+Read-Only:
+
+- `after` (String)
+- `before` (String)
+- `constraint` (List of Object) (see [below for nested schema](#nestedobjatt--content--argument_tree--leafs--name--attributes--constraint))
+- `default_value` (String)
+- `fields` (List of Object) (see [below for nested schema](#nestedobjatt--content--argument_tree--leafs--name--attributes--fields))
+- `max` (Number)
+- `max_length` (Number)
+- `max_size` (Number)
+- `min` (Number)
+- `min_length` (Number)
+- `min_size` (Number)
+- `options` (Map of String)
+- `pattern` (String)
+- `precision` (Number)
+- `required` (Boolean)
+- `scale` (Number)
+- `type` (String)
+- `unique` (Boolean)
+- `unit_id` (String)
+
+<a id="nestedobjatt--content--argument_tree--leafs--name--attributes--constraint"></a>
+### Nested Schema for `content.argument_tree.leafs.name.attributes.unit_id`
+
+Read-Only:
+
+- `after` (String)
+- `before` (String)
+- `max` (Number)
+- `max_length` (Number)
+- `min` (Number)
+- `min_length` (Number)
+- `options` (Map of String)
+- `pattern` (String)
+- `precision` (Number)
+- `required` (Boolean)
+- `scale` (Number)
+- `type` (String)
+- `unit_id` (String)
+
+
+<a id="nestedobjatt--content--argument_tree--leafs--name--attributes--fields"></a>
+### Nested Schema for `content.argument_tree.leafs.name.attributes.unit_id`
+
+Read-Only:
+
+- `elevation` (List of Object) (see [below for nested schema](#nestedobjatt--content--argument_tree--leafs--name--attributes--unit_id--elevation))
+- `latitude` (List of Object) (see [below for nested schema](#nestedobjatt--content--argument_tree--leafs--name--attributes--unit_id--latitude))
+- `longitude` (List of Object) (see [below for nested schema](#nestedobjatt--content--argument_tree--leafs--name--attributes--unit_id--longitude))
+
+<a id="nestedobjatt--content--argument_tree--leafs--name--attributes--unit_id--elevation"></a>
+### Nested Schema for `content.argument_tree.leafs.name.attributes.unit_id.longitude`
+
+Read-Only:
+
+- `default_value` (String)
+- `max` (Number)
+- `min` (Number)
+- `precision` (Number)
+- `scale` (Number)
+- `unit_id` (String)
+
+
+<a id="nestedobjatt--content--argument_tree--leafs--name--attributes--unit_id--latitude"></a>
+### Nested Schema for `content.argument_tree.leafs.name.attributes.unit_id.longitude`
+
+Read-Only:
+
+- `default_value` (String)
+- `max` (Number)
+- `min` (Number)
+- `precision` (Number)
+- `scale` (Number)
+- `unit_id` (String)
+
+
+<a id="nestedobjatt--content--argument_tree--leafs--name--attributes--unit_id--longitude"></a>
+### Nested Schema for `content.argument_tree.leafs.name.attributes.unit_id.longitude`
+
+Read-Only:
+
+- `default_value` (String)
+- `max` (Number)
+- `min` (Number)
+- `precision` (Number)
+- `scale` (Number)
+- `unit_id` (String)
+
+
+
+
+<a id="nestedobjatt--content--argument_tree--leafs--name--encoding"></a>
+### Nested Schema for `content.argument_tree.leafs.name.encoding`
+
+Read-Only:
+
+- `data_type` (String)
+- `length` (List of Object) (see [below for nested schema](#nestedobjatt--content--argument_tree--leafs--name--encoding--length))
+
+<a id="nestedobjatt--content--argument_tree--leafs--name--encoding--length"></a>
+### Nested Schema for `content.argument_tree.leafs.name.encoding.length`
+
+Read-Only:
+
+- `argument_identifier` (String)
+- `type` (String)
+- `unit` (String)
+- `value` (Number)
+
+
+
+<a id="nestedobjatt--content--argument_tree--leafs--name--leafs"></a>
+### Nested Schema for `content.argument_tree.leafs.name.leafs`
+
+Read-Only:
+
+- `applicable_when` (List of Object) (see [below for nested schema](#nestedobjatt--content--argument_tree--leafs--name--leafs--applicable_when))
+- `argument_tree_type` (String)
+- `attributes` (List of Object) (see [below for nested schema](#nestedobjatt--content--argument_tree--leafs--name--leafs--attributes))
+- `description` (String)
+- `encoding` (List of Object) (see [below for nested schema](#nestedobjatt--content--argument_tree--leafs--name--leafs--encoding))
+- `id` (String)
+- `identifier` (String)
+- `name` (String)
+
+<a id="nestedobjatt--content--argument_tree--leafs--name--leafs--applicable_when"></a>
+### Nested Schema for `content.argument_tree.leafs.name.leafs.name`
+
+Read-Only:
+
+- `argument_identifier` (String)
+- `values` (List of String)
+
+
+<a id="nestedobjatt--content--argument_tree--leafs--name--leafs--attributes"></a>
+### Nested Schema for `content.argument_tree.leafs.name.leafs.name`
+
+Read-Only:
+
+- `after` (String)
+- `before` (String)
+- `constraint` (List of Object) (see [below for nested schema](#nestedobjatt--content--argument_tree--leafs--name--leafs--name--constraint))
+- `default_value` (String)
+- `fields` (List of Object) (see [below for nested schema](#nestedobjatt--content--argument_tree--leafs--name--leafs--name--fields))
+- `max` (Number)
+- `max_length` (Number)
+- `max_size` (Number)
+- `min` (Number)
+- `min_length` (Number)
+- `min_size` (Number)
+- `options` (Map of String)
+- `pattern` (String)
+- `precision` (Number)
+- `required` (Boolean)
+- `scale` (Number)
+- `type` (String)
+- `unique` (Boolean)
+- `unit_id` (String)
+
+<a id="nestedobjatt--content--argument_tree--leafs--name--leafs--name--constraint"></a>
+### Nested Schema for `content.argument_tree.leafs.name.leafs.name.unit_id`
+
+Read-Only:
+
+- `after` (String)
+- `before` (String)
+- `max` (Number)
+- `max_length` (Number)
+- `min` (Number)
+- `min_length` (Number)
+- `options` (Map of String)
+- `pattern` (String)
+- `precision` (Number)
+- `required` (Boolean)
+- `scale` (Number)
+- `type` (String)
+- `unit_id` (String)
+
+
+<a id="nestedobjatt--content--argument_tree--leafs--name--leafs--name--fields"></a>
+### Nested Schema for `content.argument_tree.leafs.name.leafs.name.unit_id`
+
+Read-Only:
+
+- `elevation` (List of Object) (see [below for nested schema](#nestedobjatt--content--argument_tree--leafs--name--leafs--name--unit_id--elevation))
+- `latitude` (List of Object) (see [below for nested schema](#nestedobjatt--content--argument_tree--leafs--name--leafs--name--unit_id--latitude))
+- `longitude` (List of Object) (see [below for nested schema](#nestedobjatt--content--argument_tree--leafs--name--leafs--name--unit_id--longitude))
+
+<a id="nestedobjatt--content--argument_tree--leafs--name--leafs--name--unit_id--elevation"></a>
+### Nested Schema for `content.argument_tree.leafs.name.leafs.name.unit_id.longitude`
+
+Read-Only:
+
+- `default_value` (String)
+- `max` (Number)
+- `min` (Number)
+- `precision` (Number)
+- `scale` (Number)
+- `unit_id` (String)
+
+
+<a id="nestedobjatt--content--argument_tree--leafs--name--leafs--name--unit_id--latitude"></a>
+### Nested Schema for `content.argument_tree.leafs.name.leafs.name.unit_id.longitude`
+
+Read-Only:
+
+- `default_value` (String)
+- `max` (Number)
+- `min` (Number)
+- `precision` (Number)
+- `scale` (Number)
+- `unit_id` (String)
+
+
+<a id="nestedobjatt--content--argument_tree--leafs--name--leafs--name--unit_id--longitude"></a>
+### Nested Schema for `content.argument_tree.leafs.name.leafs.name.unit_id.longitude`
+
+Read-Only:
+
+- `default_value` (String)
+- `max` (Number)
+- `min` (Number)
+- `precision` (Number)
+- `scale` (Number)
+- `unit_id` (String)
+
+
+
+
+<a id="nestedobjatt--content--argument_tree--leafs--name--leafs--encoding"></a>
+### Nested Schema for `content.argument_tree.leafs.name.leafs.name`
+
+Read-Only:
+
+- `data_type` (String)
+- `length` (List of Object) (see [below for nested schema](#nestedobjatt--content--argument_tree--leafs--name--leafs--name--length))
+
+<a id="nestedobjatt--content--argument_tree--leafs--name--leafs--name--length"></a>
+### Nested Schema for `content.argument_tree.leafs.name.leafs.name.length`
+
+Read-Only:
+
+- `argument_identifier` (String)
+- `type` (String)
+- `unit` (String)
+- `value` (Number)
+
+
+
+
+
+
 
 <a id="nestedobjatt--content--arguments"></a>
 ### Nested Schema for `content.arguments`
@@ -189,6 +750,14 @@ Read-Only:
 
 
 
+
+
+<a id="nestedobjatt--content--encoding"></a>
+### Nested Schema for `content.encoding`
+
+Read-Only:
+
+- `endianness` (String)
 
 
 <a id="nestedobjatt--content--metadata"></a>
